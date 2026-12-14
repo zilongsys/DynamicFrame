@@ -1,5 +1,9 @@
 # DynamicFrame — Tracklist de peticiones
 
+## 2026-12-14 — CI en GitHub Actions + mockup de mejoras
+- Estado: Completado
+- Descripción: Workflows de build/release, firma opcional, dependabot y mockup de mejoras visuales y técnicas (v0.1.97).
+
 ## 2026-07-15 — Estabilizar marco digital / screensaver
 - Estado: Completado
 - Descripción: P0 lifecycle vídeo + await media + shuffle; inmersivo, clockPosition, iniciar-en-reproducción, defaults honestos.

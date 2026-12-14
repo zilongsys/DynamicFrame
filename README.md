@@ -54,6 +54,26 @@ DynamicFrame/
 
 ---
 
+## ☁️ Compilar en GitHub (sin PC)
+
+Cada `git push` a `main` lanza **Android CI** (pestaña *Actions*):
+compila `tvDebug` y `mobileDebug`, pasa tests y lint, y deja los APK para descargar
+en la sección *Artifacts* de la ejecución.
+
+Para publicar una versión con APK en *Releases*:
+
+```powershell
+git tag v0.1.97
+git push origin --tags
+```
+
+Firma: añade en *Settings → Secrets and variables → Actions* los secretos
+`DF_KEYSTORE_BASE64` (keystore en base64), `DF_KEYSTORE_PASSWORD`, `DF_KEY_ALIAS`
+y `DF_KEY_PASSWORD`. Sin ellos el release se firma con clave debug (vale para ADB/USB,
+no para Play Store).
+
+---
+
 ## 🚀 Compilar (igual que AutoCheck)
 
 AutoCheck **tampoco compila en Z:**. El script copia a `C:\autocheck` y `flutter run` se ejecuta desde ahi.

@@ -1,5 +1,18 @@
 # Changelog — DynamicFrame (MEMORIA)
 
+## v0.1.97
+
+### Añadido
+- **GitHub Actions** (`.github/workflows/android-ci.yml`): en cada push/PR a `main` compila `assembleTvDebug` + `assembleMobileDebug`, ejecuta tests unitarios y lint, valida reglas de arquitectura (sin `data/` en `presentation/`, sin keystores versionados) y publica los APK debug como artefactos.
+- **Release automático** (`.github/workflows/release.yml`): al subir un tag `vX.Y.Z` compila `tvRelease` + `mobileRelease` y los publica en GitHub Releases con las notas de este CHANGELOG.
+- **Dependabot** mensual para Gradle y Actions.
+- Mockup de mejoras visuales y técnicas (enlace en `docs/MOCKUP_MEJORAS.md`).
+
+### Actualizado
+- `app/build.gradle.kts`: firma release opcional vía variables `DF_KEYSTORE_PATH`, `DF_KEYSTORE_PASSWORD`, `DF_KEY_ALIAS`, `DF_KEY_PASSWORD`; sin ellas usa la clave debug.
+- `gradlew` marcado como ejecutable en git (necesario en Linux/CI).
+- README: sección de compilación en GitHub.
+
 ## v0.1.96
 
 ### Añadido

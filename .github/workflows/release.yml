@@ -1,0 +1,84 @@
+# DynamicFrame — Release en GitHub
+# Se dispara al subir un tag vX.Y.Z (git tag v0.1.97 && git push origin --tags)
+# o a mano desde Actions. Compila tvRelease y mobileRelease y publica los APK
+# en la pestaña Releases.
+#
+# Firma: si existen los secretos del repositorio
+#   DF_KEYSTORE_BASE64  (keystore .jks en base64)
+#   DF_KEYSTORE_PASSWORD
+#   DF_KEY_ALIAS
+#   DF_KEY_PASSWORD
+# se firma con esa clave. Si no existen, se firma con la clave debug de CI
+# (instalable por ADB / USB, pero NO apta para Play Store).
+
+name: Release
+
+on:
+  push:
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - run: chmod +x gradlew
+
+      - name: Preparar keystore (si hay secretos)
+        env:
+          DF_KEYSTORE_BASE64: ${{ secrets.DF_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$DF_KEYSTORE_BASE64" ]; then
+            echo "$DF_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "DF_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "Firma: keystore de release" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Firma: clave debug de CI (sin secretos configurados)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Compilar release (tv + mobile)
+        env:
+          DF_KEYSTORE_PASSWORD: ${{ secrets.DF_KEYSTORE_PASSWORD }}
+          DF_KEY_ALIAS: ${{ secrets.DF_KEY_ALIAS }}
+          DF_KEY_PASSWORD: ${{ secrets.DF_KEY_PASSWORD }}
+        run: ./gradlew --stacktrace assembleTvRelease assembleMobileRelease
+
+      - name: Renombrar APK
+        id: apk
+        run: |
+          MAJOR=$(grep '^VERSION_MAJOR=' app/version.properties | cut -d= -f2)
+          MIDDLE=$(grep '^VERSION_MIDDLE=' app/version.properties | cut -d= -f2)
+          PATCH=$(grep '^VERSION_PATCH=' app/version.properties | cut -d= -f2)
+          V="$MAJOR.$MIDDLE.$PATCH"
+          mkdir -p dist
+          cp app/build/outputs/apk/tv/release/*.apk "dist/DynamicFrame-v$V-tv.apk"
+          cp app/build/outputs/apk/mobile/release/*.apk "dist/DynamicFrame-v$V-mobile.apk"
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          ls -la dist
+
+      - name: Notas desde CHANGELOG
+        run: |
+          V="${{ steps.apk.outputs.version }}"
+          awk -v v="## v$V" '$0==v{f=1;print;next} /^## v/{if(f)exit} f' CHANGELOG.md > dist/NOTES.md
+          [ -s dist/NOTES.md ] || echo "DynamicFrame v$V" > dist/NOTES.md
+
+      - name: Publicar en Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || format('v{0}', steps.apk.outputs.version) }}
+          name: DynamicFrame v${{ steps.apk.outputs.version }}
+          body_path: dist/NOTES.md
+          files: dist/*.apk

@@ -82,6 +82,20 @@ android {
         versionName = dfVersionName
     }
 
+    // Firma release: variables de entorno (GitHub Actions secrets) o, si faltan, clave debug.
+    val releaseKeystorePath = System.getenv("DF_KEYSTORE_PATH")
+    val hasReleaseKeystore = !releaseKeystorePath.isNullOrBlank() && file(releaseKeystorePath).exists()
+    signingConfigs {
+        if (hasReleaseKeystore) {
+            create("release") {
+                storeFile = file(releaseKeystorePath!!)
+                storePassword = System.getenv("DF_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("DF_KEY_ALIAS")
+                keyPassword = System.getenv("DF_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
@@ -92,6 +106,11 @@ android {
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             buildConfigField("boolean", "DEBUG_TOOLS_DEFAULT", "false")
+            signingConfig = if (hasReleaseKeystore) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
         }
     }
 
