@@ -180,7 +180,7 @@ dependencies {
 
     implementation("io.coil-kt:coil-compose:2.6.0")
     implementation("io.coil-kt:coil-video:2.6.0")
-    implementation("com.github.skydoves:landscapist-coil:2.3.6")
+    implementation("com.github.skydoves:landscapist-coil:2.13.2")
 
     implementation("androidx.room:room-runtime:2.6.1")
     implementation("androidx.room:room-ktx:2.6.1")
