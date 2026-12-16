@@ -67,10 +67,14 @@ git tag v0.1.97
 git push origin --tags
 ```
 
-Firma: añade en *Settings → Secrets and variables → Actions* los secretos
-`DF_KEYSTORE_BASE64` (keystore en base64), `DF_KEYSTORE_PASSWORD`, `DF_KEY_ALIAS`
-y `DF_KEY_PASSWORD`. Sin ellos el release se firma con clave debug (vale para ADB/USB,
-no para Play Store).
+Firma: los releases se firman con la clave de DynamicFrame guardada en
+*Settings → Secrets and variables → Actions* (`DF_KEYSTORE_BASE64`, `DF_KEYSTORE_PASSWORD`,
+`DF_KEY_ALIAS`, `DF_KEY_PASSWORD`). La copia de respaldo del keystore vive **fuera del repo**;
+si se pierde, las versiones nuevas no se podrán instalar encima. `release.yml` comprueba que
+cada APK lleve ese certificado.
+
+**Actualizar desde la app:** Ajustes › Sistema › «Actualizar la app» descarga el último
+release e instala encima (también avisa al abrir la app si hay versión nueva).
 
 ---
 

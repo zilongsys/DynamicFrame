@@ -11,3 +11,7 @@
 *.apk
 *.ap_
 *.aab
+# Claves de firma (nunca al repo; viven en GitHub Secrets)
+*.jks
+*.keystore
+*.p12

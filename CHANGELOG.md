@@ -7,6 +7,10 @@
 - **Aviso al abrir** cuando hay versión nueva (solo release y si la app no arrancó directo en reproducción).
 - Capas: `AppUpdateRepository` + casos de uso en `domain/`, `GitHubAppUpdateRepository` en `data/update/`, módulo Hilt `UpdateModule`, `FileProvider` (`${applicationId}.updates`) y permiso `REQUEST_INSTALL_PACKAGES`.
 - Primer test unitario: `AppVersionComparatorTest` (JUnit 4).
+- **Firma fija de releases**: keystore propio en GitHub Secrets; `release.yml` verifica con `apksigner` que cada APK lleva ese certificado (requisito para actualizar encima).
+
+### Actualizado
+- `.gitignore` excluye `*.jks`, `*.keystore` y `*.p12`.
 
 ## v0.1.97
 

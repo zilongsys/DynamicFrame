@@ -4,7 +4,7 @@
 # en la pestaña Releases.
 #
 # Firma: si existen los secretos del repositorio
-#   DF_KEYSTORE_BASE64  (keystore .jks en base64)
+#   DF_KEYSTORE_BASE64  (keystore .p12 en base64)
 #   DF_KEYSTORE_PASSWORD
 #   DF_KEY_ALIAS
 #   DF_KEY_PASSWORD
@@ -20,6 +20,10 @@ on:
 
 permissions:
   contents: write
+
+env:
+  # Huella SHA-256 (pública) del certificado de firma de DynamicFrame.
+  EXPECTED_CERT_SHA256: b0f489a4b6c6685216bda1306be67ef242dfce0772292417872cbbb603a64ab6
 
 jobs:
   release:
@@ -42,8 +46,8 @@ jobs:
           DF_KEYSTORE_BASE64: ${{ secrets.DF_KEYSTORE_BASE64 }}
         run: |
           if [ -n "$DF_KEYSTORE_BASE64" ]; then
-            echo "$DF_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
-            echo "DF_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "$DF_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.p12"
+            echo "DF_KEYSTORE_PATH=$RUNNER_TEMP/release.p12" >> "$GITHUB_ENV"
             echo "Firma: keystore de release" >> "$GITHUB_STEP_SUMMARY"
           else
             echo "Firma: clave debug de CI (sin secretos configurados)" >> "$GITHUB_STEP_SUMMARY"
@@ -55,6 +59,23 @@ jobs:
           DF_KEY_ALIAS: ${{ secrets.DF_KEY_ALIAS }}
           DF_KEY_PASSWORD: ${{ secrets.DF_KEY_PASSWORD }}
         run: ./gradlew --stacktrace assembleTvRelease assembleMobileRelease
+
+      - name: Verificar firma (actualizaciones desde la app)
+        env:
+          HAS_KEYSTORE: ${{ secrets.DF_KEYSTORE_BASE64 != '' }}
+        run: |
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          for apk in app/build/outputs/apk/*/release/*.apk; do
+            DIGEST=$("$APKSIGNER" verify --print-certs "$apk" | grep -m1 'SHA-256 digest' | awk '{print $NF}')
+            echo "$apk → $DIGEST" | tee -a "$GITHUB_STEP_SUMMARY"
+            if [ "$HAS_KEYSTORE" = "true" ] && [ "$DIGEST" != "$EXPECTED_CERT_SHA256" ]; then
+              echo "::error::$apk no está firmado con la clave de DynamicFrame; no podría instalarse encima de la versión anterior"
+              exit 1
+            fi
+          done
+          if [ "$HAS_KEYSTORE" != "true" ]; then
+            echo "::warning::Release firmada con clave debug temporal: no se podrá actualizar desde la app"
+          fi
 
       - name: Renombrar APK
         id: apk
