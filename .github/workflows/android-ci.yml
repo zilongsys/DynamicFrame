@@ -43,7 +43,8 @@ jobs:
       - name: domain/ no importa el SDK de Android ni data/
         run: |
           if grep -rnE "import (android\.|androidx\.|com\.dynamicframe\.data)" app/src/main/java/com/dynamicframe/domain; then
-            echo "::warning::domain/ contiene imports de Android o data/ (ver AGENTS.md)"
+            echo "::error::domain/ contiene imports de Android o data/ (ver AGENTS.md)"
+            exit 1
           else
             echo "OK: domain/ puro"
           fi

@@ -152,7 +152,15 @@ data class SlideshowConfig(
      * Tema global de la aplicación. [AppTheme.PARADISE] activa capas y UI Paradise
      * en visualizador (y futuras pantallas); [AppTheme.DEFAULT] conserva Memoria actual.
      */
-    val appTheme: AppTheme = AppTheme.DEFAULT
+    val appTheme: AppTheme = AppTheme.DEFAULT,
+    // Modo noche (marco 24/7): ver [NightSchedule]
+    val nightModeEnabled: Boolean = false,
+    val nightStartHour: Int = 23,
+    val nightEndHour: Int = 7,
+    /** Opacidad de la capa negra en modo noche (0.5 = suave, 0.95 = casi apagado). */
+    val nightDimLevel: Float = 0.85f,
+    /** Mueve todo el contenido unos píxeles cada pocos minutos (anti burn-in OLED). */
+    val antiBurnInShift: Boolean = true
 ) {
     /** Compatibilidad: primera fuente activa, o DEVICE_LIBRARY si no hay ninguna */
     val musicSourceType: MusicSourceType

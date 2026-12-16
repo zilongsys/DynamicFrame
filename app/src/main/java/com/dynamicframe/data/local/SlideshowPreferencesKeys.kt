@@ -58,6 +58,11 @@ object SlideshowPreferencesKeys {
     val PLAYBACK_BACKGROUND_IMAGE = stringPreferencesKey("playback_background_image_uri")
     val PLAYBACK_THEME = stringPreferencesKey("playback_theme")
     val APP_THEME = stringPreferencesKey("app_theme")
+    val NIGHT_MODE = booleanPreferencesKey("night_mode_enabled")
+    val NIGHT_START_HOUR = intPreferencesKey("night_start_hour")
+    val NIGHT_END_HOUR = intPreferencesKey("night_end_hour")
+    val NIGHT_DIM = floatPreferencesKey("night_dim_level")
+    val ANTI_BURN_IN_SHIFT = booleanPreferencesKey("anti_burn_in_shift")
 }
 
 /** Caché síncrona para `BootReceiver` (sin Hilt). Sincronizada desde DataStore al guardar config. */

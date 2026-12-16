@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
@@ -66,6 +67,9 @@ fun SlideshowScreen(
     val isPresenting = presentationPhase == SlideshowPresentationPhase.Presenting
     val isPreparing = presentationPhase == SlideshowPresentationPhase.Preparing
     val weatherInfo by viewModel.weatherInfo.collectAsStateWithLifecycle()
+    val minuteOfDay by viewModel.minuteOfDay.collectAsStateWithLifecycle()
+    val nightActive by viewModel.nightActive.collectAsStateWithLifecycle()
+    val burnInShift = rememberBurnInShift(config.antiBurnInShift, minuteOfDay)
     val paradiseControlsVisible by viewModel.controlsVisible.collectAsStateWithLifecycle()
     val selectedAlbumId by viewModel.selectedAlbumId.collectAsStateWithLifecycle()
     val toastMessage by viewModel.toastMessage.collectAsStateWithLifecycle()
@@ -323,6 +327,8 @@ fun SlideshowScreen(
         modifier = Modifier
             .fillMaxSize()
             .padding(padding)
+            // Anti burn-in: mueve todo unos píxeles cada pocos minutos (imperceptible).
+            .offset { IntOffset(burnInShift.first, burnInShift.second) }
             .background(Color.Black)
             .then(
                 if (isParadise) {
@@ -640,6 +646,14 @@ fun SlideshowScreen(
                 )
             }
         }
+
+        // Modo noche: por encima de fotos y overlays; se oculta mientras se usan los controles.
+        NightModeOverlay(
+            visible = nightActive && !controlsShown,
+            dimLevel = config.nightDimLevel,
+            minuteOfDay = minuteOfDay,
+            endHour = config.nightEndHour,
+        )
     }
     }
 }

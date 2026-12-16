@@ -19,8 +19,11 @@ class ExoVideoBackdropPlayerRepository @Inject constructor(
     private var exoPlayer: ExoPlayer? = null
     private var currentUri: String? = null
 
-    override val player: Player
+    val player: Player
         get() = obtainPlayer()
+
+    override val playerHandle: Any
+        get() = player
 
     private fun obtainPlayer(): ExoPlayer =
         exoPlayer ?: ExoPlayer.Builder(context).build().apply {

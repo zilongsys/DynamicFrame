@@ -1,10 +1,10 @@
 package com.dynamicframe.domain.slideshow
 
-import android.os.Build
 import com.dynamicframe.domain.model.MediaDynamicPalette
 import com.dynamicframe.domain.model.MediaItem
 import com.dynamicframe.domain.model.MediaType
 import com.dynamicframe.domain.repository.AppDebugLogger
+import com.dynamicframe.domain.repository.DeviceCapabilities
 import com.dynamicframe.domain.usecase.GetMediaDynamicPaletteUseCase
 import com.dynamicframe.domain.usecase.GetVideoBlurThumbnailUseCase
 import com.dynamicframe.domain.usecase.PreloadSlideshowImagesUseCase
@@ -34,6 +34,7 @@ class DynamicBackdropPrefetcher @Inject constructor(
     private val getVideoBlurThumbnail: GetVideoBlurThumbnailUseCase,
     private val preloadSlideshowImages: PreloadSlideshowImagesUseCase,
     private val debug: AppDebugLogger,
+    private val deviceCapabilities: DeviceCapabilities,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val itemLocks = ConcurrentHashMap<String, Mutex>()
@@ -125,7 +126,7 @@ class DynamicBackdropPrefetcher @Inject constructor(
 
     private fun needsBlurPreload(item: MediaItem): Boolean = when (item.type) {
         MediaType.IMAGE -> true
-        MediaType.VIDEO -> Build.VERSION.SDK_INT < Build.VERSION_CODES.S
+        MediaType.VIDEO -> !deviceCapabilities.supportsLiveBlur
     }
 
     private suspend fun resolveSourceUri(item: MediaItem): String = when (item.type) {

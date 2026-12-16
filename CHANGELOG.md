@@ -1,5 +1,19 @@
 # Changelog — DynamicFrame (MEMORIA)
 
+## v0.1.99
+
+### Añadido
+- **Modo noche** (Ajustes › Visual en reproducción): en el horario elegido (por defecto 23:00–07:00) oscurece la pantalla, pausa fotos, vídeos y música y muestra un reloj cálido que cambia de sitio cada minuto. Al terminar, reanuda si estaba reproduciendo. Se oculta mientras se usan los controles.
+- **Desplazamiento anti burn-in**: todo el contenido se mueve 3 px cada 3 minutos (activado por defecto, desactivable).
+- `NightSchedule` en `domain/` (horario con cruce de medianoche, posición del reloj, desplazamiento) con tests.
+- Tests de `buildPlaylist` y `transitionMillis`.
+
+### Actualizado
+- `domain/` sin imports de Android: los reproductores se exponen como `playerHandle` opaco (`presentation/slideshow/PlayerHandles.kt` lo convierte a `Player`) y la comprobación de API 31 pasa a `DeviceCapabilities`. CI ahora falla si `domain/` importa Android.
+
+### Eliminado
+- Dependencias sin uso: Room, WorkManager (`hilt-work`), leanback, landscapist y `logging-interceptor`.
+
 ## v0.1.98
 
 ### Añadido

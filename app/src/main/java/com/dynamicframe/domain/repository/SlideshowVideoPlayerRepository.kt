@@ -1,10 +1,12 @@
 package com.dynamicframe.domain.repository
 
-import androidx.media3.common.Player
-
 /** Reproductor de vídeo del slideshow (implementación ExoPlayer en `data/`). */
 interface SlideshowVideoPlayerRepository {
-    val player: Player
+    /**
+     * Reproductor nativo para enlazarlo a la vista. Opaco en `domain/` (sin SDK de
+     * Android); `presentation/` lo convierte con `PlayerHandles.kt`.
+     */
+    val playerHandle: Any
     /** Carga y prepara un vídeo. Solo debe llamarse al CAMBIAR de URI. */
     fun prepare(uri: String, volume: Float, mute: Boolean, playing: Boolean)
     /** Reanuda/pausa sin reiniciar el vídeo. */

@@ -652,6 +652,49 @@ fun SettingsScreen(
                         note = "Muestra el título de la canción y los controles de reproducción.",
                         onCheckedChange = { viewModel.updateConfig(config.copy(playbackShowOverlay = it)) }
                     )
+                    SettingsSwitchItem(
+                        title = "Desplazamiento anti burn-in",
+                        icon = Icons.Default.OpenWith,
+                        checked = config.antiBurnInShift,
+                        note = "Mueve la imagen 3 px cada pocos minutos para que el reloj y los controles no marquen pantallas OLED.",
+                        onCheckedChange = { viewModel.updateConfig(config.copy(antiBurnInShift = it)) }
+                    )
+                    SettingsSwitchItem(
+                        title = "Modo noche",
+                        icon = Icons.Default.Bedtime,
+                        checked = config.nightModeEnabled,
+                        note = "En el horario elegido oscurece la pantalla, pausa fotos, vídeos y música y deja solo un reloj tenue que cambia de sitio.",
+                        onCheckedChange = { viewModel.updateConfig(config.copy(nightModeEnabled = it)) }
+                    )
+                    if (config.nightModeEnabled) {
+                        SettingsSliderItem(
+                            title = "Empieza a las",
+                            value = config.nightStartHour.toFloat(),
+                            valueRange = 0f..23f,
+                            valueLabel = "%02d:00".format(config.nightStartHour),
+                            note = "Hora a la que el marco entra en modo noche.",
+                            onValueChange = { viewModel.updateConfig(config.copy(nightStartHour = it.roundToHour())) },
+                            steps = 22
+                        )
+                        SettingsSliderItem(
+                            title = "Termina a las",
+                            value = config.nightEndHour.toFloat(),
+                            valueRange = 0f..23f,
+                            valueLabel = "%02d:00".format(config.nightEndHour),
+                            note = "Hora a la que vuelven las fotos y la música.",
+                            onValueChange = { viewModel.updateConfig(config.copy(nightEndHour = it.roundToHour())) },
+                            steps = 22
+                        )
+                        SettingsSliderItem(
+                            title = "Oscurecimiento nocturno",
+                            value = config.nightDimLevel,
+                            valueRange = 0.5f..0.95f,
+                            valueLabel = "${(config.nightDimLevel * 100).toInt()}%",
+                            note = "Cuánto se oscurece la pantalla de noche (95 % = casi apagada).",
+                            onValueChange = { viewModel.updateConfig(config.copy(nightDimLevel = it)) },
+                            steps = 8
+                        )
+                    }
                 }
             }
 
@@ -1392,3 +1435,6 @@ private fun PlaybackBackgroundPreviewRow(
         }
     }
 }
+
+/** Slider de horas (0..23) → hora entera. */
+private fun Float.roundToHour(): Int = kotlin.math.round(this).toInt().coerceIn(0, 23)

@@ -67,6 +67,11 @@ class DataStoreSettingsRepository @Inject constructor(
             prefs[Keys.MUSIC_PLAYLIST] = config.musicPlaylistId ?: ""
             prefs[Keys.AUTO_START] = config.autoStartOnBoot
             prefs[Keys.SCREENSAVER] = config.screenSaverMode
+            prefs[Keys.NIGHT_MODE] = config.nightModeEnabled
+            prefs[Keys.NIGHT_START_HOUR] = config.nightStartHour.coerceIn(0, 23)
+            prefs[Keys.NIGHT_END_HOUR] = config.nightEndHour.coerceIn(0, 23)
+            prefs[Keys.NIGHT_DIM] = config.nightDimLevel.coerceIn(0.5f, 0.95f)
+            prefs[Keys.ANTI_BURN_IN_SHIFT] = config.antiBurnInShift
             prefs[Keys.PHOTO_FOLDERS] = config.photoFolderUris.joinToString("|")
             prefs[Keys.VIDEO_FOLDERS] = config.videoFolderUris.joinToString("|")
             prefs[Keys.MEDIA_FOLDERS] = config.allMediaFolderUris().joinToString("|")
@@ -165,6 +170,11 @@ class DataStoreSettingsRepository @Inject constructor(
         musicPlaylistId = this[Keys.MUSIC_PLAYLIST]?.ifBlank { null },
         autoStartOnBoot = this[Keys.AUTO_START] ?: false,
         screenSaverMode = this[Keys.SCREENSAVER] ?: false,
+        nightModeEnabled = this[Keys.NIGHT_MODE] ?: false,
+        nightStartHour = (this[Keys.NIGHT_START_HOUR] ?: 23).coerceIn(0, 23),
+        nightEndHour = (this[Keys.NIGHT_END_HOUR] ?: 7).coerceIn(0, 23),
+        nightDimLevel = (this[Keys.NIGHT_DIM] ?: 0.85f).coerceIn(0.5f, 0.95f),
+        antiBurnInShift = this[Keys.ANTI_BURN_IN_SHIFT] ?: true,
         photoFolderUris = resolvePhotoFolders(this),
         videoFolderUris = resolveVideoFolders(this),
         mediaContentFilter = enumOrDefault(this[Keys.MEDIA_CONTENT_FILTER], MediaContentFilter.ALL),

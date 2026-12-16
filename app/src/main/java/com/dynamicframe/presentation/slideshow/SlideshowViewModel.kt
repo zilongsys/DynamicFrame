@@ -11,6 +11,7 @@ import com.dynamicframe.domain.model.MediaAlbum
 import com.dynamicframe.domain.model.MediaItem
 import com.dynamicframe.domain.model.MediaSource
 import com.dynamicframe.domain.model.MediaType
+import com.dynamicframe.domain.model.NightSchedule
 import com.dynamicframe.domain.model.PlaybackBackgroundType
 import com.dynamicframe.domain.model.SlideshowConfig
 import com.dynamicframe.domain.model.VideoDynamicBackdropMode
@@ -42,6 +43,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
+import java.util.Calendar
 import javax.inject.Inject
 
 data class AlbumPillOption(
@@ -139,6 +141,24 @@ class SlideshowViewModel @Inject constructor(
     val controlsVisible: StateFlow<Boolean> = _controlsVisible.asStateFlow()
     private var hideControlsJob: Job? = null
 
+    /** Minuto del día (0..1439), actualizado al cambiar el minuto. Lo usan modo noche y anti burn-in. */
+    val minuteOfDay: StateFlow<Int> = flow {
+        while (true) {
+            val now = Calendar.getInstance()
+            emit(now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE))
+            delay(60_000L - now.get(Calendar.SECOND) * 1_000L - now.get(Calendar.MILLISECOND))
+        }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), currentMinuteOfDay())
+
+    /** Horario nocturno activo: pantalla atenuada, reproducción y música en pausa. */
+    val nightActive: StateFlow<Boolean> = combine(slideshowConfig, minuteOfDay) { config, minute ->
+        NightSchedule.isNight(config, minute)
+    }.distinctUntilChanged()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
+
+    private var inNightPause = false
+    private var resumeAfterNight = false
+
     init {
         slideshowEngine.setBeforeNavigate { item ->
             awaitDynamicBackdropForNavigation(item)
@@ -211,6 +231,15 @@ class SlideshowViewModel @Inject constructor(
                         _weatherInfo.value = null
                         hideControls()
                     }
+                }
+        }
+
+        viewModelScope.launch {
+            combine(nightActive, presentationPhase) { night, phase -> night to phase }
+                .distinctUntilChanged()
+                .collect { (night, phase) ->
+                    if (phase == SlideshowPresentationPhase.Presenting) applyNightMode(night)
+                    else if (phase == SlideshowPresentationPhase.Idle) inNightPause = false
                 }
         }
 
@@ -330,6 +359,34 @@ class SlideshowViewModel @Inject constructor(
         if (item?.type == MediaType.VIDEO && Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
             _videoBlurThumbnailUri.value = getVideoBlurThumbnail(item.uri).getOrNull()
         }
+    }
+
+    /**
+     * Entra/sale del modo noche durante la reproducción. Al entrar pausa fotos,
+     * vídeo y música (recordando si estaba reproduciendo); al salir lo reanuda.
+     * Si el usuario pulsa reproducir de noche, se respeta hasta el siguiente cambio.
+     */
+    private fun applyNightMode(night: Boolean) {
+        if (_presentationPhase.value != SlideshowPresentationPhase.Presenting) return
+        if (night && !inNightPause) {
+            inNightPause = true
+            resumeAfterNight = slideshowState.value.isPlaying
+            debug.i("Night", "Entra en modo noche (reanudar luego=$resumeAfterNight)")
+            pauseSlideshow()
+            musicCoordinator.setPlaybackAllowed(false)
+        } else if (!night && inNightPause) {
+            inNightPause = false
+            debug.i("Night", "Sale de modo noche")
+            if (resumeAfterNight) {
+                musicCoordinator.setPlaybackAllowed(true)
+                startSlideshow()
+            }
+        }
+    }
+
+    private fun currentMinuteOfDay(): Int {
+        val now = Calendar.getInstance()
+        return now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE)
     }
 
     fun startSlideshow(freshSession: Boolean = false) {

@@ -25,8 +25,11 @@ class ExoSlideshowVideoPlayerRepository @Inject constructor(
     private var onError: (() -> Unit)? = null
     private var currentUri: String? = null
 
-    override val player: Player
+    val player: Player
         get() = obtainPlayer()
+
+    override val playerHandle: Any
+        get() = player
 
     private fun obtainPlayer(): ExoPlayer {
         return exoPlayer ?: ExoPlayer.Builder(context).build().apply {

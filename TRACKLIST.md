@@ -1,5 +1,9 @@
 # DynamicFrame — Tracklist de peticiones
 
+## 2026-12-15 — Mejoras del mockup (bloque 1): modo noche y deuda técnica
+- Estado: Parcial
+- Descripción: Modo noche + anti burn-in, domain/ puro, tests y limpieza de dependencias (v0.1.99). Pendiente: pie de foto/recuerdos, onboarding, PIN, perfiles por hora, encuadre inteligente, emparejar móvil, dividir SettingsScreen/HomeScreen.
+
 ## 2026-12-15 — Actualizar la app desde la propia app
 - Estado: Completado
 - Descripción: Comprobación en GitHub Releases, descarga e instalación del APK (v0.1.98); keystore fijo en GitHub Secrets y verificación de firma en release.yml.

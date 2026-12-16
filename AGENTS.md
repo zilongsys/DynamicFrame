@@ -21,7 +21,7 @@
 | Arquitectura | Clean Architecture: `domain` / `data` / `presentation` |
 | DI | Hilt |
 | Vídeo / audio | Media3 / ExoPlayer |
-| Persistencia | DataStore (config). Room planificado cuando haya entidades locales |
+| Persistencia | DataStore (config). Room planificado cuando haya entidades locales (se añadirá la dependencia en ese momento) |
 | Imágenes | Coil |
 | Flavors | `tv` y `mobile` |
 | Fuentes de medios | Local (MediaStore) implementado. Google Photos, OneDrive, SMB/DLNA y Spotify: **placeholders** — no eliminar sin pedido explícito |
@@ -105,6 +105,6 @@ Si una tarea requiere romper esta regla, **detenerse y preguntar** al usuario.
 
 ## Deuda técnica conocida (no ampliar sin plan)
 
-- Room declarado en dependencias pero sin entidades aún; al añadirlo, migraciones explícitas.
+- Room, WorkManager, leanback y landscapist se quitaron de dependencias en v0.1.99 por no usarse; al añadir Room, migraciones explícitas.
 - Source sets `tv/` y `mobile/` separados: hoy el código compartido vive en `main` con `LocalDeviceProfile` / `BuildConfig.IS_TV`.
 - Fuentes remotas (Google Photos, OneDrive, Spotify): placeholders sin implementar.
