@@ -165,7 +165,7 @@ class SlideshowViewModel @Inject constructor(
     private val exifCaptureDates = MutableStateFlow<Map<String, Long>>(emptyMap())
 
     /** Pie de la foto actual (fecha, álbum y «hace X años»); `null` si está apagado o no hay datos. */
-    val photoCaption: StateFlow<PhotoCaption?> = combine(
+    val photoCaption: StateFlow<PhotoCaption?> = combine<MediaItem?, Boolean, Map<String, Long>, Int, PhotoCaption?>(
         slideshowState.map { it.currentItem }.distinctUntilChanged(),
         slideshowConfig.map { it.showPhotoCaption }.distinctUntilChanged(),
         exifCaptureDates,

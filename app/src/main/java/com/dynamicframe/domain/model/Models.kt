@@ -162,7 +162,11 @@ data class SlideshowConfig(
     /** Opacidad de la capa negra en modo noche (0.5 = suave, 0.95 = casi apagado). */
     val nightDimLevel: Float = 0.85f,
     /** Mueve todo el contenido unos píxeles cada pocos minutos (anti burn-in OLED). */
-    val antiBurnInShift: Boolean = true
+    val antiBurnInShift: Boolean = true,
+    /** Pie de foto con fecha, álbum y «hace X años». */
+    val showPhotoCaption: Boolean = true,
+    /** Al empezar, muestra primero las fotos de esta semana de años anteriores. */
+    val memoriesFirst: Boolean = true,
 ) {
     /** Compatibilidad: primera fuente activa, o DEVICE_LIBRARY si no hay ninguna */
     val musicSourceType: MusicSourceType
