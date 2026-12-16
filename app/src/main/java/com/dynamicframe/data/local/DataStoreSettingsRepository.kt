@@ -74,6 +74,8 @@ class DataStoreSettingsRepository @Inject constructor(
             prefs[Keys.ANTI_BURN_IN_SHIFT] = config.antiBurnInShift
             prefs[Keys.SHOW_PHOTO_CAPTION] = config.showPhotoCaption
             prefs[Keys.MEMORIES_FIRST] = config.memoriesFirst
+            prefs[Keys.PARENTAL_PIN] = config.parentalPin
+            prefs[Keys.ONBOARDING_DONE] = config.onboardingCompleted
             prefs[Keys.PHOTO_FOLDERS] = config.photoFolderUris.joinToString("|")
             prefs[Keys.VIDEO_FOLDERS] = config.videoFolderUris.joinToString("|")
             prefs[Keys.MEDIA_FOLDERS] = config.allMediaFolderUris().joinToString("|")
@@ -179,6 +181,9 @@ class DataStoreSettingsRepository @Inject constructor(
         antiBurnInShift = this[Keys.ANTI_BURN_IN_SHIFT] ?: true,
         showPhotoCaption = this[Keys.SHOW_PHOTO_CAPTION] ?: true,
         memoriesFirst = this[Keys.MEMORIES_FIRST] ?: true,
+        parentalPin = this[Keys.PARENTAL_PIN] ?: "",
+        // Instalaciones previas (ya hay ajustes guardados) no ven el primer arranque.
+        onboardingCompleted = this[Keys.ONBOARDING_DONE] ?: asMap().isNotEmpty(),
         photoFolderUris = resolvePhotoFolders(this),
         videoFolderUris = resolveVideoFolders(this),
         mediaContentFilter = enumOrDefault(this[Keys.MEDIA_CONTENT_FILTER], MediaContentFilter.ALL),

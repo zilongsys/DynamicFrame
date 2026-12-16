@@ -41,6 +41,7 @@ import com.dynamicframe.domain.model.*
 import com.dynamicframe.presentation.browser.FolderBrowserDialog
 import com.dynamicframe.presentation.browser.StoragePicker
 import com.dynamicframe.presentation.permissions.MediaPermissionDeniedBanner
+import com.dynamicframe.presentation.security.ParentalPinSettingsItem
 import com.dynamicframe.presentation.update.AppUpdateSettingsItem
 import com.dynamicframe.ui.theme.NostalgiaActionButton
 import com.dynamicframe.ui.theme.TvStepperChip
@@ -801,6 +802,7 @@ fun SettingsScreen(
                         note = "Al abrir la app va directo a pantalla completa (modo marco / screensaver).",
                         onCheckedChange = { viewModel.updateConfig(config.copy(screenSaverMode = it)) }
                     )
+                    ParentalPinSettingsItem()
                     AppUpdateSettingsItem()
                 }
             }

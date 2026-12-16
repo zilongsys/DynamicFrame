@@ -65,6 +65,8 @@ object SlideshowPreferencesKeys {
     val ANTI_BURN_IN_SHIFT = booleanPreferencesKey("anti_burn_in_shift")
     val SHOW_PHOTO_CAPTION = booleanPreferencesKey("show_photo_caption")
     val MEMORIES_FIRST = booleanPreferencesKey("memories_first")
+    val PARENTAL_PIN = stringPreferencesKey("parental_pin")
+    val ONBOARDING_DONE = booleanPreferencesKey("onboarding_done")
 }
 
 /** Caché síncrona para `BootReceiver` (sin Hilt). Sincronizada desde DataStore al guardar config. */

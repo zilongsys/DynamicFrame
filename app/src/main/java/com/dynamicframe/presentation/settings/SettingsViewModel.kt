@@ -25,6 +25,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -51,6 +53,12 @@ class SettingsViewModel @Inject constructor(
     val config: StateFlow<SlideshowConfig> = observeConfig()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), SlideshowConfig())
 
+    /** `true` si toca el primer arranque; `null` mientras se leen los ajustes. */
+    val onboardingNeeded: StateFlow<Boolean?> = observeConfig()
+        .map { !it.onboardingCompleted }
+        .distinctUntilChanged()
+        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
     val debugModeEnabled: StateFlow<Boolean> = observeDebugMode()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
@@ -73,6 +81,10 @@ class SettingsViewModel @Inject constructor(
         // Se enruta por el use case con Mutex para serializar escrituras y evitar
         // que dos guardados concurrentes se pisen (race condition en DataStore).
         viewModelScope.launch { updateSlideshowConfig { newConfig } }
+    }
+
+    fun completeOnboarding() {
+        viewModelScope.launch { updateSlideshowConfig { it.copy(onboardingCompleted = true) } }
     }
 
     fun updateInterval(seconds: Int) {

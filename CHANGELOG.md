@@ -1,6 +1,15 @@
 # Changelog — DynamicFrame (MEMORIA)
 
-## v0.1.100
+## v0.2.0
+
+### Añadido
+- **Primer arranque en 3 pasos** (solo instalaciones nuevas): 1) de dónde salen las fotos (galería del dispositivo con permiso, o elegir carpeta con el selector del sistema o el explorador interno en TV), 2) tema de reproducción y tiempo por foto, 3) modo marco (iniciar en reproducción, abrir al encender la TV, modo noche, pie de foto). Todo con mando; «Saltar» deja los valores por defecto y «Empezar» abre la reproducción. El arranque automático por encendido nunca lo muestra.
+- **PIN de salón** (Ajustes › Sistema): 4 cifras para abrir Ajustes (pantalla completa y panel de Home) y para confirmar el borrado de fotos o vídeos. Teclado numérico navegable con D-pad o con las teclas numéricas del mando. Queda abierto 10 minutos tras acertarlo y se vuelve a bloquear al salir de Ajustes. Tras 5 fallos bloquea 30 s (más cada vez).
+- `PinCodec`, `PinAttemptLimiter` y `ParentalLockSession` en `domain/security/` con tests. El PIN se guarda con sal y SHA-256, nunca en claro.
+
+### Actualizado
+- Las instalaciones que ya tenían ajustes guardados se consideran con el primer arranque hecho.
+
 
 ### Añadido
 - **Pie de foto** (Ajustes › Visual en reproducción, activado por defecto): fecha de la foto, álbum y «Hace X años» en la esquina inferior libre (la contraria al reloj si este está abajo a la izquierda). En Paradise sustituye el crédito genérico de la segunda línea por la fecha. Se oculta con los controles abiertos y en modo noche.

@@ -39,6 +39,7 @@ import com.dynamicframe.domain.model.PlaybackBackgroundType
 import com.dynamicframe.domain.model.PlaybackTheme
 import com.dynamicframe.domain.model.isParadiseActive
 import com.dynamicframe.presentation.common.ConfirmDeleteDialog
+import com.dynamicframe.presentation.security.rememberPinGuard
 import com.dynamicframe.presentation.common.DeleteMediaFailureDialog
 import com.dynamicframe.presentation.permissions.MediaPermissionDeniedBanner
 import com.dynamicframe.ui.theme.*
@@ -135,6 +136,7 @@ fun SlideshowScreen(
         onOpenContentSettings = onOpenSettings,
     )
 
+    val deleteGuard = rememberPinGuard("Confirma el borrado con el PIN")
     ConfirmDeleteDialog(
         visible = showDeleteConfirm,
         title = "¿Borrar esta foto o vídeo?",
@@ -145,9 +147,11 @@ fun SlideshowScreen(
         itemName = pendingDeleteItem?.name.orEmpty(),
         mediaType = pendingDeleteItem?.type,
         onConfirm = {
-            showDeleteConfirm = false
-            pendingDeleteItem?.let { viewModel.confirmDelete(it) }
-            pendingDeleteItem = null
+            deleteGuard.runProtected {
+                showDeleteConfirm = false
+                pendingDeleteItem?.let { viewModel.confirmDelete(it) }
+                pendingDeleteItem = null
+            }
         },
         onDismiss = {
             showDeleteConfirm = false

@@ -44,6 +44,8 @@ import com.dynamicframe.domain.model.MediaAlbum
 import com.dynamicframe.domain.model.MediaType
 import com.dynamicframe.domain.model.SlideshowConfig
 import com.dynamicframe.presentation.browser.FolderBrowserDialog
+import com.dynamicframe.presentation.security.ParentalGate
+import com.dynamicframe.presentation.security.rememberPinGuard
 import com.dynamicframe.presentation.browser.StoragePicker
 import com.dynamicframe.presentation.permissions.MediaPermissionKind
 import com.dynamicframe.presentation.permissions.MediaPermissionDeniedBanner
@@ -143,6 +145,7 @@ fun HomeScreen(
         onOpenContentSettings = { destination = MemoriaDestination.Settings },
     )
 
+    val deleteGuard = rememberPinGuard("Confirma el borrado con el PIN")
     ConfirmDeleteDialog(
         visible = showDeleteConfirm,
         title = "¿Borrar esta foto o vídeo?",
@@ -151,9 +154,11 @@ fun HomeScreen(
         itemName = pendingDeleteItem?.name.orEmpty(),
         mediaType = pendingDeleteItem?.type,
         onConfirm = {
-            pendingDeleteItem?.let { slideshowViewModel.confirmDelete(it) }
-            pendingDeleteItem = null
-            showDeleteConfirm = false
+            deleteGuard.runProtected {
+                pendingDeleteItem?.let { slideshowViewModel.confirmDelete(it) }
+                pendingDeleteItem = null
+                showDeleteConfirm = false
+            }
         },
         onDismiss = {
             slideshowViewModel.cancelDelete()
@@ -212,7 +217,8 @@ fun HomeScreen(
                 settingsViewModel = settingsViewModel,
                 permissions = activePermissions,
                 showPermissionDenied = mediaPermissionDenied,
-                onReloadMedia = slideshowViewModel::reloadMedia
+                onReloadMedia = slideshowViewModel::reloadMedia,
+                onCancel = { destination = MemoriaDestination.AlbumActive }
             )
 
             MemoriaDestination.FeatureCatalog -> FeatureCatalogPanel()
@@ -1142,8 +1148,10 @@ private fun SettingsPanel(
     settingsViewModel: SettingsViewModel,
     permissions: MediaPermissionState,
     showPermissionDenied: Boolean,
-    onReloadMedia: () -> Unit
+    onReloadMedia: () -> Unit,
+    onCancel: () -> Unit
 ) {
+    ParentalGate(onCancel = onCancel) {
     SettingsScreen(
         viewModel = settingsViewModel,
         onBack = {},
@@ -1158,4 +1166,5 @@ private fun SettingsPanel(
         },
         onMediaChanged = onReloadMedia
     )
+    }
 }

@@ -167,6 +167,10 @@ data class SlideshowConfig(
     val showPhotoCaption: Boolean = true,
     /** Al empezar, muestra primero las fotos de esta semana de años anteriores. */
     val memoriesFirst: Boolean = true,
+    /** PIN de salón codificado (`PinCodec`); vacío = sin PIN. */
+    val parentalPin: String = "",
+    /** Primer arranque terminado (o instalación anterior a esta pantalla). */
+    val onboardingCompleted: Boolean = false,
 ) {
     /** Compatibilidad: primera fuente activa, o DEVICE_LIBRARY si no hay ninguna */
     val musicSourceType: MusicSourceType

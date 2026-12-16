@@ -20,10 +20,12 @@ import androidx.navigation.compose.rememberNavController
 import com.dynamicframe.domain.model.hasCustomMediaFolders
 import com.dynamicframe.presentation.debug.DebugViewModel
 import com.dynamicframe.presentation.home.HomeScreen
+import com.dynamicframe.presentation.onboarding.OnboardingScreen
 import com.dynamicframe.presentation.permissions.MediaPermissionKind
 import com.dynamicframe.presentation.permissions.MediaPermissionState
 import com.dynamicframe.presentation.permissions.hasMissingMediaPermissions
 import com.dynamicframe.presentation.permissions.rememberMediaPermissions
+import com.dynamicframe.presentation.security.ParentalGate
 import com.dynamicframe.presentation.settings.SettingsScreen
 import com.dynamicframe.presentation.settings.SettingsViewModel
 import com.dynamicframe.presentation.slideshow.SlideshowScreen
@@ -86,15 +88,46 @@ fun DynamicFrameNavHost(
         }
     }
 
+    val onboardingNeeded by settingsViewModel.onboardingNeeded.collectAsStateWithLifecycle()
+    // El arranque por boot nunca muestra el primer arranque (no hay nadie delante).
+    val showOnboarding = onboardingNeeded == true && !autoStart
+    var openPlaybackAfterOnboarding by remember { mutableStateOf(false) }
+
     // Auto-arranque: boot (TV) o "Iniciar en reproducción" (screenSaverMode).
     var didAutoOpenPlayback by remember { mutableStateOf(false) }
-    LaunchedEffect(autoStart, settingsConfig.screenSaverMode) {
+    LaunchedEffect(autoStart, settingsConfig.screenSaverMode, onboardingNeeded) {
         if (didAutoOpenPlayback) return@LaunchedEffect
+        // Esperar a leer los ajustes y a que termine el primer arranque (el NavHost aún no existe).
+        if (onboardingNeeded != false && !autoStart) return@LaunchedEffect
         if (autoStart || settingsConfig.screenSaverMode) {
             delay(800)
             didAutoOpenPlayback = true
             openFullscreen()
         }
+    }
+
+    LaunchedEffect(onboardingNeeded, openPlaybackAfterOnboarding) {
+        if (onboardingNeeded == false && openPlaybackAfterOnboarding) {
+            openPlaybackAfterOnboarding = false
+            delay(300)
+            openFullscreen()
+        }
+    }
+
+    if (onboardingNeeded == null && !autoStart) {
+        // Ajustes aún sin leer (milisegundos): no mostrar Home para no parpadear al primer arranque.
+        return
+    }
+    if (showOnboarding) {
+        OnboardingScreen(
+            settingsViewModel = settingsViewModel,
+            permissions = permissions,
+            onFinish = { startPlayback ->
+                debugViewModel.logInfo("Onboarding", "Terminado (reproducir=$startPlayback)")
+                openPlaybackAfterOnboarding = startPlayback
+            },
+        )
+        return
     }
 
     NavHost(
@@ -123,6 +156,7 @@ fun DynamicFrameNavHost(
         }
 
         composable(Screen.Settings.route) {
+            ParentalGate(onCancel = { navController.popBackStack() }) {
             SettingsScreen(
                 viewModel = settingsViewModel,
                 onBack = { navController.popBackStack() },
@@ -135,6 +169,7 @@ fun DynamicFrameNavHost(
                 },
                 onMediaChanged = { slideshowViewModel.reloadMedia() }
             )
+            }
         }
     }
 }
