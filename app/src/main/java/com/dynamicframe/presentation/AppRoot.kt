@@ -17,6 +17,7 @@ import com.dynamicframe.presentation.theme.ProvideAppTheme
 import com.dynamicframe.presentation.device.ProvideDeviceProfile
 import com.dynamicframe.presentation.device.TvDisplayFrame
 import com.dynamicframe.presentation.settings.SettingsViewModel
+import com.dynamicframe.presentation.update.AppUpdatePrompt
 import com.dynamicframe.ui.theme.DynamicFrameTheme
 
 @Composable
@@ -48,6 +49,8 @@ fun AppRoot(isTV: Boolean, autoStart: Boolean = false) {
                         )
                     }
                     DebugConsoleOverlay(viewModel = debugViewModel)
+                    // Aviso de versión nueva (GitHub Releases); no en arranque directo a reproducción.
+                    AppUpdatePrompt(enabled = !autoStart && !config.screenSaverMode)
                 }
             }
         }

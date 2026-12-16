@@ -1,5 +1,9 @@
 # DynamicFrame — Tracklist de peticiones
 
+## 2026-12-15 — Actualizar la app desde la propia app
+- Estado: Parcial
+- Descripción: Comprobación en GitHub Releases, descarga e instalación del APK (v0.1.98); falta keystore fijo en secrets para que las versiones se instalen una encima de otra.
+
 ## 2026-12-14 — CI en GitHub Actions + mockup de mejoras
 - Estado: Completado
 - Descripción: Workflows de build/release, firma opcional, dependabot y mockup de mejoras visuales y técnicas (v0.1.97).

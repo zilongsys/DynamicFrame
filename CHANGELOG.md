@@ -1,5 +1,13 @@
 # Changelog — DynamicFrame (MEMORIA)
 
+## v0.1.98
+
+### Añadido
+- **Actualizar desde la app** (Ajustes › Sistema › «Actualizar la app»): busca la última versión en GitHub Releases, descarga el APK de su flavor (tv / mobile) con progreso y abre el instalador del sistema. Si falta el permiso «Instalar apps desconocidas», abre el ajuste y continúa al volver.
+- **Aviso al abrir** cuando hay versión nueva (solo release y si la app no arrancó directo en reproducción).
+- Capas: `AppUpdateRepository` + casos de uso en `domain/`, `GitHubAppUpdateRepository` en `data/update/`, módulo Hilt `UpdateModule`, `FileProvider` (`${applicationId}.updates`) y permiso `REQUEST_INSTALL_PACKAGES`.
+- Primer test unitario: `AppVersionComparatorTest` (JUnit 4).
+
 ## v0.1.97
 
 ### Añadido
