@@ -195,6 +195,7 @@ class LocalMediaRepository @Inject constructor(
             MediaStore.Images.Media._ID,
             MediaStore.Images.Media.DISPLAY_NAME,
             MediaStore.Images.Media.DATE_ADDED,
+            MediaStore.Images.Media.DATE_TAKEN,
             MediaStore.Images.Media.WIDTH,
             MediaStore.Images.Media.HEIGHT,
             MediaStore.Images.Media.BUCKET_ID,
@@ -214,6 +215,7 @@ class LocalMediaRepository @Inject constructor(
             val idCol = cursor.getColumnIndexOrThrow(MediaStore.Images.Media._ID)
             val nameCol = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.DISPLAY_NAME)
             val dateCol = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.DATE_ADDED)
+            val takenCol = cursor.getColumnIndex(MediaStore.Images.Media.DATE_TAKEN)
             val widthCol = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.WIDTH)
             val heightCol = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.HEIGHT)
             val bucketIdCol = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.BUCKET_ID)
@@ -232,6 +234,7 @@ class LocalMediaRepository @Inject constructor(
                         source = MediaSource.LOCAL,
                         name = cursor.getString(nameCol) ?: "",
                         dateAdded = cursor.getLong(dateCol),
+                        dateTaken = if (takenCol >= 0) cursor.getLong(takenCol) else 0L,
                         width = cursor.getInt(widthCol),
                         height = cursor.getInt(heightCol),
                         albumId = cursor.getString(bucketIdCol) ?: "",
@@ -251,6 +254,7 @@ class LocalMediaRepository @Inject constructor(
             MediaStore.Video.Media._ID,
             MediaStore.Video.Media.DISPLAY_NAME,
             MediaStore.Video.Media.DATE_ADDED,
+            MediaStore.Video.Media.DATE_TAKEN,
             MediaStore.Video.Media.WIDTH,
             MediaStore.Video.Media.HEIGHT,
             MediaStore.Video.Media.DURATION,
@@ -271,6 +275,7 @@ class LocalMediaRepository @Inject constructor(
             val idCol = cursor.getColumnIndexOrThrow(MediaStore.Video.Media._ID)
             val nameCol = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.DISPLAY_NAME)
             val dateCol = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.DATE_ADDED)
+            val takenCol = cursor.getColumnIndex(MediaStore.Video.Media.DATE_TAKEN)
             val widthCol = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.WIDTH)
             val heightCol = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.HEIGHT)
             val durationCol = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.DURATION)
@@ -290,6 +295,7 @@ class LocalMediaRepository @Inject constructor(
                         source = MediaSource.LOCAL,
                         name = cursor.getString(nameCol) ?: "",
                         dateAdded = cursor.getLong(dateCol),
+                        dateTaken = if (takenCol >= 0) cursor.getLong(takenCol) else 0L,
                         width = cursor.getInt(widthCol),
                         height = cursor.getInt(heightCol),
                         duration = cursor.getLong(durationCol),

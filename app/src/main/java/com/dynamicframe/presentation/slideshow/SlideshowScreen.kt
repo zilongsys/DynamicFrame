@@ -69,6 +69,7 @@ fun SlideshowScreen(
     val weatherInfo by viewModel.weatherInfo.collectAsStateWithLifecycle()
     val minuteOfDay by viewModel.minuteOfDay.collectAsStateWithLifecycle()
     val nightActive by viewModel.nightActive.collectAsStateWithLifecycle()
+    val photoCaption by viewModel.photoCaption.collectAsStateWithLifecycle()
     val burnInShift = rememberBurnInShift(config.antiBurnInShift, minuteOfDay)
     val paradiseControlsVisible by viewModel.controlsVisible.collectAsStateWithLifecycle()
     val selectedAlbumId by viewModel.selectedAlbumId.collectAsStateWithLifecycle()
@@ -413,6 +414,7 @@ fun SlideshowScreen(
             ParadiseInfoOverlays(
                 config = config,
                 slideshowState = slideshowState,
+                photoCaption = photoCaption,
                 musicState = musicState,
                 weather = weatherInfo,
                 showDpadHint = isPresenting &&
@@ -580,6 +582,17 @@ fun SlideshowScreen(
                 )
             }
         }
+
+        // Pie de foto: fecha, álbum y «hace X años», en la esquina inferior libre.
+        val captionAlignment = photoCaptionAlignment(showClock, config.clockPosition)
+        PhotoCaptionOverlay(
+            caption = photoCaption,
+            visible = isPresenting && !controlsShown && !themeAlwaysVisible && !nightActive,
+            alignEnd = captionAlignment == Alignment.BottomEnd,
+            modifier = Modifier
+                .align(captionAlignment)
+                .padding(horizontal = 24.dp, vertical = 24.dp),
+        )
         }
 
         if (isParadise && config.playbackShowSafeBorder) {

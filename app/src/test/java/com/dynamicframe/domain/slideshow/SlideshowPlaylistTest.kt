@@ -37,6 +37,18 @@ class SlideshowPlaylistTest {
     }
 
     @Test
+    fun `recuerdos de esta semana van primero`() {
+        val now = 1_784_116_800_000L // 15 jul 2026 12:00 UTC
+        val yearMs = 365L * 86_400_000L
+        val old = item("viejo", MediaType.IMAGE).copy(dateTaken = now - 200L * 86_400_000L)
+        val memory = item("recuerdo", MediaType.IMAGE).copy(dateTaken = now - 7 * yearMs)
+        val list = listOf(old, item("v", MediaType.VIDEO), memory)
+        val config = SlideshowConfig(photoShuffle = false, videoShuffle = false, memoriesFirst = true)
+        assertEquals("recuerdo", buildPlaylist(list, config, now).first().id)
+        assertEquals("viejo", buildPlaylist(list, config.copy(memoriesFirst = false), now).first().id)
+    }
+
+    @Test
     fun `lista vacia`() {
         assertTrue(buildPlaylist(emptyList(), SlideshowConfig()).isEmpty())
     }

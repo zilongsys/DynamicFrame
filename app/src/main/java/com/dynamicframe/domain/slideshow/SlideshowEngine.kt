@@ -2,6 +2,7 @@ package com.dynamicframe.domain.slideshow
 
 import com.dynamicframe.domain.model.MediaItem
 import com.dynamicframe.domain.model.MediaType
+import com.dynamicframe.domain.model.PhotoMemories
 import com.dynamicframe.domain.model.SlideshowConfig
 import com.dynamicframe.domain.model.SlideshowState
 import com.dynamicframe.domain.repository.AppDebugLogger
@@ -85,7 +86,7 @@ class SlideshowEngine @Inject constructor(
         withContext(Dispatchers.Main.immediate) {
             result.onSuccess { items ->
                 mediaItems = items
-                shuffledItems = buildPlaylist(items, _config.value)
+                shuffledItems = buildPlaylist(items, _config.value, System.currentTimeMillis())
 
                 if (shuffledItems.isEmpty()) {
                     timerJob?.cancel()
@@ -132,7 +133,7 @@ class SlideshowEngine @Inject constructor(
 
     private fun applyShuffleKeepingCurrent(config: SlideshowConfig) {
         val current = _state.value.currentItem ?: return
-        shuffledItems = buildPlaylist(mediaItems, config)
+        shuffledItems = buildPlaylist(mediaItems, config, System.currentTimeMillis())
         val newIndex = shuffledItems.indexOfFirst { it.id == current.id }.let {
             if (it >= 0) it else 0
         }
@@ -163,8 +164,12 @@ class SlideshowEngine @Inject constructor(
             return
         }
         val config = _config.value
-        shuffledItems = buildPlaylist(mediaItems, config)
-        val startIndex = if (config.photoShuffle || config.videoShuffle) {
+        shuffledItems = buildPlaylist(mediaItems, config, System.currentTimeMillis())
+        val startsWithMemory = config.memoriesFirst &&
+            PhotoMemories.isMemory(shuffledItems.first(), System.currentTimeMillis())
+        val startIndex = if (startsWithMemory) {
+            0
+        } else if (config.photoShuffle || config.videoShuffle) {
             shuffledItems.indices.random()
         } else {
             0

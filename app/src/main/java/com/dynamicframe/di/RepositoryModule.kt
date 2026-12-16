@@ -1,6 +1,7 @@
 package com.dynamicframe.di
 
 import com.dynamicframe.data.local.AndroidDeviceCapabilities
+import com.dynamicframe.data.local.ExifCaptureDateReader
 import com.dynamicframe.data.local.AndroidMediaPaletteRepository
 import com.dynamicframe.data.local.CoilImageCacheRepository
 import com.dynamicframe.data.local.DataStoreSettingsRepository
@@ -10,6 +11,7 @@ import com.dynamicframe.data.local.LocalStorageBrowserRepository
 import com.dynamicframe.data.local.DeleteConsentAccessorImpl
 import com.dynamicframe.domain.repository.DeleteConsentAccessor
 import com.dynamicframe.domain.repository.DeviceCapabilities
+import com.dynamicframe.domain.repository.MediaCaptureDateReader
 import com.dynamicframe.data.local.MediaMetadataVideoThumbnailRepository
 import com.dynamicframe.data.local.OpenMeteoWeatherRepository
 import com.dynamicframe.domain.repository.StorageBrowserRepository
@@ -71,4 +73,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindDeviceCapabilities(impl: AndroidDeviceCapabilities): DeviceCapabilities
+
+    @Binds
+    @Singleton
+    abstract fun bindMediaCaptureDateReader(impl: ExifCaptureDateReader): MediaCaptureDateReader
 }

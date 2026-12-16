@@ -517,6 +517,13 @@ fun SettingsScreen(
                         }
                     )
                     SettingsSwitchItem(
+                        title = "Recuerdos de esta semana primero",
+                        icon = Icons.Default.History,
+                        checked = config.memoriesFirst,
+                        note = "Al empezar, muestra antes las fotos tomadas estos días en años anteriores («Hace 5 años»).",
+                        onCheckedChange = { viewModel.updateConfig(config.copy(memoriesFirst = it)) }
+                    )
+                    SettingsSwitchItem(
                         title = "Reproducir en bucle",
                         icon = Icons.Default.Repeat,
                         checked = config.loop,
@@ -651,6 +658,13 @@ fun SettingsScreen(
                         checked = config.playbackShowOverlay,
                         note = "Muestra el título de la canción y los controles de reproducción.",
                         onCheckedChange = { viewModel.updateConfig(config.copy(playbackShowOverlay = it)) }
+                    )
+                    SettingsSwitchItem(
+                        title = "Pie de foto",
+                        icon = Icons.Default.Subtitles,
+                        checked = config.showPhotoCaption,
+                        note = "Muestra la fecha de la foto, el álbum y «Hace X años» en una esquina libre.",
+                        onCheckedChange = { viewModel.updateConfig(config.copy(showPhotoCaption = it)) }
                     )
                     SettingsSwitchItem(
                         title = "Desplazamiento anti burn-in",

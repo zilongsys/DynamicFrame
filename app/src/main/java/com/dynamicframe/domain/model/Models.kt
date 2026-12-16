@@ -14,6 +14,8 @@ data class MediaItem(
     val source: MediaSource,
     val name: String = "",
     val dateAdded: Long = 0L,
+    /** Fecha de captura en ms epoch (MediaStore/EXIF); 0 si no se conoce. */
+    val dateTaken: Long = 0L,
     val duration: Long = 0L,
     val width: Int = 0,
     val height: Int = 0,

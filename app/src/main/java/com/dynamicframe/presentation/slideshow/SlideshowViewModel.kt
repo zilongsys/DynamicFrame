@@ -11,7 +11,10 @@ import com.dynamicframe.domain.model.MediaAlbum
 import com.dynamicframe.domain.model.MediaItem
 import com.dynamicframe.domain.model.MediaSource
 import com.dynamicframe.domain.model.MediaType
+import com.dynamicframe.domain.model.CaptureDate
 import com.dynamicframe.domain.model.NightSchedule
+import com.dynamicframe.domain.model.PhotoCaption
+import com.dynamicframe.domain.model.PhotoCaptionFormatter
 import com.dynamicframe.domain.model.PlaybackBackgroundType
 import com.dynamicframe.domain.model.SlideshowConfig
 import com.dynamicframe.domain.model.VideoDynamicBackdropMode
@@ -24,6 +27,7 @@ import com.dynamicframe.domain.playback.SlideshowMusicCoordinator
 import com.dynamicframe.domain.slideshow.DynamicBackdropPrefetcher
 import com.dynamicframe.domain.slideshow.SlideshowEngine
 import com.dynamicframe.domain.repository.AppDebugLogger
+import com.dynamicframe.domain.repository.MediaCaptureDateReader
 import com.dynamicframe.domain.repository.SlideshowVideoPlayerRepository
 import com.dynamicframe.domain.repository.VideoBackdropPlayerRepository
 import com.dynamicframe.domain.usecase.DeleteMediaItemUseCase
@@ -72,6 +76,7 @@ class SlideshowViewModel @Inject constructor(
     private val backdropPrefetcher: DynamicBackdropPrefetcher,
     private val updateSlideshowConfig: UpdateSlideshowConfigUseCase,
     private val weatherUseCase: WeatherUseCase,
+    private val captureDateReader: MediaCaptureDateReader,
     private val debug: AppDebugLogger
 ) : ViewModel() {
     private val _toastMessage = MutableStateFlow<String?>(null)
@@ -156,6 +161,23 @@ class SlideshowViewModel @Inject constructor(
     }.distinctUntilChanged()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
+    /** Fechas EXIF leídas bajo demanda: id → ms epoch (0 = el archivo no la tiene). */
+    private val exifCaptureDates = MutableStateFlow<Map<String, Long>>(emptyMap())
+
+    /** Pie de la foto actual (fecha, álbum y «hace X años»); `null` si está apagado o no hay datos. */
+    val photoCaption: StateFlow<PhotoCaption?> = combine(
+        slideshowState.map { it.currentItem }.distinctUntilChanged(),
+        slideshowConfig.map { it.showPhotoCaption }.distinctUntilChanged(),
+        exifCaptureDates,
+        minuteOfDay,
+    ) { item, enabled, exifDates, _ ->
+        if (!enabled || item == null) return@combine null
+        val millis = CaptureDate.of(item) ?: exifDates[item.id]?.takeIf { it > 0L }
+        PhotoCaptionFormatter.format(millis, item.albumName, System.currentTimeMillis())
+            .takeUnless { it.isEmpty }
+    }.distinctUntilChanged()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+
     private var inNightPause = false
     private var resumeAfterNight = false
 
@@ -232,6 +254,14 @@ class SlideshowViewModel @Inject constructor(
                         hideControls()
                     }
                 }
+        }
+
+        viewModelScope.launch {
+            combine(
+                slideshowState.map { it.currentItem }.distinctUntilChanged(),
+                slideshowConfig.map { it.showPhotoCaption }.distinctUntilChanged(),
+            ) { item, enabled -> item.takeIf { enabled } }
+                .collect { item -> item?.let { resolveExifCaptureDate(it) } }
         }
 
         viewModelScope.launch {
@@ -737,5 +767,21 @@ class SlideshowViewModel @Inject constructor(
         }
         return item.albumName.equals(folderName, ignoreCase = true) ||
             item.albumId.equals(folderName, ignoreCase = true)
+    }
+
+    /** Solo si MediaStore y el nombre del archivo no dan la fecha: lee el EXIF de esa foto una vez. */
+    private suspend fun resolveExifCaptureDate(item: MediaItem) {
+        if (item.type != MediaType.IMAGE || CaptureDate.of(item) != null) return
+        if (exifCaptureDates.value.containsKey(item.id)) return
+        val millis = runCatching { captureDateReader.readCaptureDate(item) }.getOrNull() ?: 0L
+        exifCaptureDates.update { cache ->
+            val trimmed = if (cache.size >= MAX_EXIF_CACHE) cache.entries.drop(cache.size - MAX_EXIF_CACHE / 2)
+                .associate { it.key to it.value } else cache
+            trimmed + (item.id to millis)
+        }
+    }
+
+    private companion object {
+        const val MAX_EXIF_CACHE = 400
     }
 }

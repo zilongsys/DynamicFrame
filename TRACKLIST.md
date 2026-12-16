@@ -1,8 +1,12 @@
 # DynamicFrame — Tracklist de peticiones
 
+## 2026-12-15 — Mejoras del mockup (bloque 2): pie de foto y recuerdos
+- Estado: Completado
+- Descripción: Pie de foto con fecha/álbum/«Hace X años» y recuerdos de la semana primero (v0.1.100).
+
 ## 2026-12-15 — Mejoras del mockup (bloque 1): modo noche y deuda técnica
 - Estado: Parcial
-- Descripción: Modo noche + anti burn-in, domain/ puro, tests y limpieza de dependencias (v0.1.99). Pendiente: pie de foto/recuerdos, onboarding, PIN, perfiles por hora, encuadre inteligente, emparejar móvil, dividir SettingsScreen/HomeScreen.
+- Descripción: Modo noche + anti burn-in, domain/ puro, tests y limpieza de dependencias (v0.1.99). Pendiente: onboarding, PIN, perfiles por hora, encuadre inteligente, emparejar móvil, dividir SettingsScreen/HomeScreen.
 
 ## 2026-12-15 — Actualizar la app desde la propia app
 - Estado: Completado

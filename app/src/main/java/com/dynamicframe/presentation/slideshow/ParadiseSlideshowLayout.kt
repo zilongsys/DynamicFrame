@@ -40,6 +40,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.dynamicframe.domain.model.MediaItem
+import com.dynamicframe.domain.model.PhotoCaption
 import com.dynamicframe.domain.model.MediaSource
 import com.dynamicframe.domain.model.MediaType
 import com.dynamicframe.domain.model.MusicPlayerState
@@ -393,10 +394,15 @@ fun ParadiseWeatherWidget(
 @Composable
 fun ParadisePhotoAttribution(
     currentItem: MediaItem?,
+    caption: PhotoCaption? = null,
     modifier: Modifier = Modifier,
 ) {
     val albumName = currentItem?.albumName?.takeIf { it.isNotBlank() }
-    val visible = albumName != null
+    // Con pie de foto activo, la segunda línea muestra la fecha en lugar del crédito genérico.
+    val title = caption?.place ?: albumName
+    val subtitle = caption?.date ?: currentItem?.let { "Photo by ${paradisePhotoCredit(it)}" }
+    val memoryLabel = caption?.memoryLabel
+    val visible = currentItem != null && (title != null || memoryLabel != null || caption?.date != null)
 
     AnimatedVisibility(
         visible = visible,
@@ -404,24 +410,35 @@ fun ParadisePhotoAttribution(
         exit = fadeOut(),
         modifier = modifier,
     ) {
-        if (albumName != null && currentItem != null) {
-            Column(
-                horizontalAlignment = Alignment.End,
-                verticalArrangement = Arrangement.spacedBy(3.dp),
-            ) {
+        Column(
+            horizontalAlignment = Alignment.End,
+            verticalArrangement = Arrangement.spacedBy(3.dp),
+        ) {
+            memoryLabel?.let { label ->
                 Text(
-                    text = albumName,
+                    text = label,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MemoryLabelColor,
+                    maxLines = 1,
+                )
+            }
+            title?.let {
+                Text(
+                    text = it,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Normal,
                     color = Color.White.copy(alpha = 0.80f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
+            }
+            subtitle?.let {
                 Text(
-                    text = "Photo by ${paradisePhotoCredit(currentItem)}",
+                    text = it,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Normal,
-                    color = Color.White.copy(alpha = 0.42f),
+                    color = Color.White.copy(alpha = 0.55f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -503,6 +520,7 @@ fun ParadiseMusicPill(
 fun ParadiseInfoOverlays(
     config: SlideshowConfig,
     slideshowState: SlideshowState,
+    photoCaption: PhotoCaption?,
     musicState: MusicPlayerState,
     weather: WeatherInfo?,
     showDpadHint: Boolean,
@@ -544,6 +562,7 @@ fun ParadiseInfoOverlays(
 
         ParadisePhotoAttribution(
             currentItem = slideshowState.currentItem,
+            caption = photoCaption,
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .padding(end = 44.dp, bottom = 52.dp),

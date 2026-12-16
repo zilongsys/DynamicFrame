@@ -1,6 +1,13 @@
 # Changelog — DynamicFrame (MEMORIA)
 
-## v0.1.99
+## v0.1.100
+
+### Añadido
+- **Pie de foto** (Ajustes › Visual en reproducción, activado por defecto): fecha de la foto, álbum y «Hace X años» en la esquina inferior libre (la contraria al reloj si este está abajo a la izquierda). En Paradise sustituye el crédito genérico de la segunda línea por la fecha. Se oculta con los controles abiertos y en modo noche.
+- **Recuerdos de esta semana primero** (Ajustes › Slideshow, activado por defecto): al empezar, las fotos tomadas ±3 días de hoy en años anteriores van al principio de la lista.
+- Fecha de captura: `DATE_TAKEN` de MediaStore; en carpetas, la fecha del nombre del archivo (IMG_/PXL_/VID_/WhatsApp/«2019-07-14 …») y, para el pie de la foto actual, el EXIF `DateTimeOriginal` leído bajo demanda con el `ExifInterface` del sistema (sin librerías nuevas).
+- `CaptureDate`, `PhotoMemories` y `PhotoCaptionFormatter` en `domain/` con tests.
+
 
 ### Añadido
 - **Modo noche** (Ajustes › Visual en reproducción): en el horario elegido (por defecto 23:00–07:00) oscurece la pantalla, pausa fotos, vídeos y música y muestra un reloj cálido que cambia de sitio cada minuto. Al terminar, reanuda si estaba reproduciendo. Se oculta mientras se usan los controles.

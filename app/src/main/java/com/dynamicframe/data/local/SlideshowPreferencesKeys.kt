@@ -63,6 +63,8 @@ object SlideshowPreferencesKeys {
     val NIGHT_END_HOUR = intPreferencesKey("night_end_hour")
     val NIGHT_DIM = floatPreferencesKey("night_dim_level")
     val ANTI_BURN_IN_SHIFT = booleanPreferencesKey("anti_burn_in_shift")
+    val SHOW_PHOTO_CAPTION = booleanPreferencesKey("show_photo_caption")
+    val MEMORIES_FIRST = booleanPreferencesKey("memories_first")
 }
 
 /** Caché síncrona para `BootReceiver` (sin Hilt). Sincronizada desde DataStore al guardar config. */
