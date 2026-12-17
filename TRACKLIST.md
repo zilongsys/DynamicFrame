@@ -1,5 +1,9 @@
 # DynamicFrame — Tracklist de peticiones
 
+## 2026-12-17 — Mejoras del mockup (bloque 6): release segura y hoja de ruta
+- Estado: Completado
+- Descripción: Reglas R8 explícitas, release TV compilada en CI y roadmap actualizado (v0.2.3).
+
 ## 2026-12-17 — Mejoras del mockup (bloque 5): dividir Ajustes y Home
 - Estado: Completado
 - Descripción: SettingsScreen y HomeScreen divididas en archivos por sección y sin código muerto (v0.2.2).

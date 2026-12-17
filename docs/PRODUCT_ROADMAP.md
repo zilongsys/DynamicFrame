@@ -1,7 +1,7 @@
 # DynamicFrame — Roadmap de producto
 
 Documento maestro de análisis, brechas y plan de implementación.  
-**Versión de referencia del código:** v0.1.80 · **Última actualización:** junio 2026
+**Versión de referencia del código:** v0.2.3 · **Última actualización:** diciembre 2026
 
 Índice rápido: [Estado actual](#1-estado-actual-del-proyecto) · [Madurez](#2-mapa-de-madurez) · [Brechas](#3-qué-falta-por-tier) · [Orden de trabajo](#4-orden-de-implementación-recomendado) · [Nixplay vs DynamicFrame](#5-nixplay-vs-dynamicframe) · [Deuda técnica](#6-deuda-técnica) · [Checklist](#7-checklist-accionable)
 
@@ -78,20 +78,20 @@ Marco digital funcional para **Android TV** (y variante móvil) con slideshow lo
 ### Tier A — Imprescindible para producto vendible / regalable
 
 - [ ] **Canal de contenido familiar** — pairing móvil→TV (QR + LAN/WebSocket/Firebase), o sync Google Photos/Drive
-- [ ] **Modo marco 24/7** — wake lock suave, atenuación nocturna, anti burn-in global (no solo reloj)
+- [x] **Modo marco 24/7** — modo noche con horario y reloj que cambia de sitio, anti burn-in de toda la imagen (v0.1.99)
 - [ ] **Arranque «olvídate de mí»** — opción «al abrir → fullscreen»; implementar o quitar `screenSaverMode`
 - [ ] **Modo regalo / kiosk** — una carpeta, una playlist, sin menús complejos
-- [ ] **Perfiles por hora** — mañana/tarde/noche: álbum, transición, volumen, brillo
+- [x] **Perfiles por hora** — mañana/tarde/noche con contenido, volumen y brillo (v0.2.1). Falta: álbum y transición por franja
 - [ ] **Honestidad en Ajustes** — ocultar o deshabilitar Spotify/YouTube/temas sin implementar
-- [ ] **Onboarding** — 3 pasos: carpeta → música → reproducir
-- [ ] **PIN / modo invitado** — proteger ajustes y borrado en salón
+- [x] **Onboarding** — 3 pasos: fuente → tema e intervalo → modo marco (v0.2.0)
+- [x] **PIN / modo invitado** — PIN de 4 cifras para Ajustes y borrado (v0.2.0)
 
 ### Tier B — Diferenciación
 
-- [ ] **Captions / historia** — texto bajo foto (EXIF o edición manual)
+- [x] **Captions / historia** — pie con fecha, álbum y «Hace X años» + recuerdos de la semana primero (v0.1.100). Falta: edición manual
 - [ ] **Playlists por mood** — álbum fotos ↔ playlist música (vacaciones, bebé…)
 - [ ] **Widgets de contexto** — calendario, cumpleaños (clima parcial en Paradise)
-- [ ] **Transiciones inteligentes** — Ken Burns en horizontales, slide en verticales
+- [x] **Encuadre inteligente** — verticales en pareja lado a lado (v0.2.1); Ken Burns ya existe en Paradise y como transición
 - [ ] **Filtros GPU** — B/N, sepia, cálido, película; contraste/saturación
 - [ ] **Detección de presencia** — pausar si no hay nadie (sensor/cámara opcional)
 
@@ -108,13 +108,13 @@ Marco digital funcional para **Android TV** (y variante móvil) con slideshow lo
 
 ### Tier D — Madurez de ingeniería
 
-- [ ] Tests unitarios: `SlideshowEngine`, shuffle, DataStore, playlist
+- [ ] Tests unitarios: hechos playlist, modo noche, recuerdos, PIN, perfiles, parejas y versiones (46 tests). Faltan `SlideshowEngine` y DataStore
 - [ ] Tests instrumentados: slideshow en TV emulator
 - [ ] i18n — strings.xml; hoy UI mayormente español hardcodeado
 - [ ] Play Store: privacy policy, crash reporting opt-in, screenshots
 - [ ] Mobile flavor como **companion** (`com.dynamicframe` release, no solo debug)
 - [ ] Source sets `tv/` y `mobile/` separados (UI) sin duplicar dominio
-- [ ] Limpiar deps sin uso: Room, Retrofit, WorkManager (o implementar con plan)
+- [x] Limpiar deps sin uso: Room, WorkManager, leanback, landscapist (v0.1.99; Retrofit sí se usa)
 - [ ] README y docs de usuario alineados con Paradise y temas actuales
 
 ---

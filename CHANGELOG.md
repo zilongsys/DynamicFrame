@@ -1,5 +1,12 @@
 # Changelog — DynamicFrame (MEMORIA)
 
+## v0.2.3
+
+### Actualizado
+- `proguard-rules.pro` documentado y con reglas explícitas: DTOs de Gson (actualizador y tiempo) y nombres de enums que se guardan en los ajustes. El código propio y Media3 siguen sin ofuscar hasta probar la release en un dispositivo. Se quita la regla redundante de Hilt (la librería trae la suya).
+- CI compila también la release de TV (`assembleTvRelease`) en cada push, para detectar problemas de R8 antes de publicar.
+- `docs/PRODUCT_ROADMAP.md` al día con lo entregado hasta v0.2.2.
+
 ## v0.2.2
 
 ### Actualizado

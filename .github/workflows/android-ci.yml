@@ -91,6 +91,10 @@ jobs:
       - name: Tests unitarios
         run: ./gradlew testTvDebugUnitTest testMobileDebugUnitTest
 
+      # La release pasa por R8 (minificado); así un problema de reglas aparece aquí y no al publicar.
+      - name: Compilar release TV (comprueba R8)
+        run: ./gradlew --stacktrace assembleTvRelease
+
       - name: Lint (informativo, no bloquea)
         continue-on-error: true
         run: ./gradlew lintTvDebug
