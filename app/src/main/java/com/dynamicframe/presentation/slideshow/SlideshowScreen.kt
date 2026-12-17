@@ -17,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
@@ -95,6 +96,11 @@ fun SlideshowScreen(
     val (controlHint, setControlHint) = rememberControlHintState(
         if (isTV) "Abajo/OK: controles · Atrás: salir" else "Toca la pantalla para ver controles"
     )
+
+    // Encuadre inteligente: solo en pantalla horizontal se juntan dos fotos verticales.
+    val viewportConfiguration = LocalConfiguration.current
+    val landscapeViewport = viewportConfiguration.screenWidthDp > viewportConfiguration.screenHeightDp
+    SideEffect { viewModel.setLandscapeViewport(landscapeViewport) }
 
     DisposableEffect(Unit) {
         viewModel.onSlideshowScreenVisible()
@@ -468,6 +474,7 @@ fun SlideshowScreen(
                     },
                     videoBlurThumbnailUri = videoBlurThumbnailUri,
                     videoDynamicBackdropMode = config.videoDynamicBackdropMode,
+                    companionItem = slideshowState.pairedItem,
                     modifier = Modifier.fillMaxSize()
                 )
             }
@@ -662,6 +669,15 @@ fun SlideshowScreen(
                     fontSize = 12.sp
                 )
             }
+        }
+
+        // Brillo del perfil por hora: atenúa la imagen (no los controles cuando están abiertos).
+        if (isPresenting && config.brightness < 0.99f && !controlsShown) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.Black.copy(alpha = (1f - config.brightness).coerceIn(0f, 0.6f)))
+            )
         }
 
         // Modo noche: por encima de fotos y overlays; se oculta mientras se usan los controles.

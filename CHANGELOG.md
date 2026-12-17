@@ -1,5 +1,16 @@
 # Changelog — DynamicFrame (MEMORIA)
 
+## v0.2.1
+
+### Añadido
+- **Perfiles por hora** (Ajustes › Slideshow): Mañana, Tarde y Noche, cada uno con hora de inicio, qué mostrar (todo, solo fotos o solo vídeos), volumen de la música y brillo. Barra de 24 h con las franjas. Se aplican solo durante la reproducción; el modo noche sigue mandando. Con perfiles activos, el control de volumen de la reproducción cambia el volumen del perfil vigente.
+- **Fotos verticales en pareja** (Ajustes › Visual en reproducción, activado por defecto): en pantallas horizontales, dos fotos verticales se muestran juntas lado a lado. Si la siguiente no es vertical, se busca otra hasta 6 posiciones más adelante y se adelanta. Funciona en todos los temas, también en Paradise.
+- `DayProfiles` y `PortraitPairing` (lógica pura en `domain/`) con tests; `MediaDimensionsReader` lee solo la cabecera de las fotos de carpetas para saber si son verticales.
+
+### Actualizado
+- La galería del dispositivo tiene en cuenta la orientación EXIF al dar ancho y alto de cada foto.
+- El brillo guardado se aplica ahora en la reproducción (atenuando la imagen) cuando lo marca un perfil.
+
 ## v0.2.0
 
 ### Añadido

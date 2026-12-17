@@ -23,6 +23,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -126,6 +127,13 @@ fun ParadiseSlideshowMediaStack(
             ) { index ->
                 val item = playlistItems.getOrNull(index) ?: return@AnimatedContent
                 val isActiveSlide = index == currentIndex
+                // La diapositiva saliente conserva su pareja de verticales mientras se funde.
+                var lastCompanion by remember(item.id) { mutableStateOf<MediaItem?>(null) }
+                val companion = if (isActiveSlide) slideshowState.pairedItem else lastCompanion
+                if (isActiveSlide) {
+                    val paired = slideshowState.pairedItem
+                    SideEffect { lastCompanion = paired }
+                }
                 Box(
                     modifier = Modifier
                         .fillMaxSize(),
@@ -158,6 +166,7 @@ fun ParadiseSlideshowMediaStack(
                             videoDynamicBackdropMode = config.videoDynamicBackdropMode,
                             skipLetterboxBackground = true,
                             externalCrossfade = true,
+                            companionItem = companion,
                             modifier = Modifier.fillMaxSize(),
                         )
                     }

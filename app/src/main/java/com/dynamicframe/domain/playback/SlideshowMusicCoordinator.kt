@@ -1,6 +1,8 @@
 package com.dynamicframe.domain.playback
 
+import com.dynamicframe.domain.model.DayClock
 import com.dynamicframe.domain.model.MusicTrack
+import com.dynamicframe.domain.model.withDayProfile
 import com.dynamicframe.domain.repository.MusicPlaybackRepository
 import com.dynamicframe.domain.usecase.GetMusicTracksUseCase
 import com.dynamicframe.domain.usecase.GetSlideshowConfigUseCase
@@ -35,7 +37,7 @@ class SlideshowMusicCoordinator @Inject constructor(
     suspend fun startForSession(freshSession: Boolean) {
         if (!playbackAllowed) return
         runCatching {
-            val config = getConfig()
+            val config = getConfig().withDayProfile(DayClock.minuteOfDay())
             val tracks = getMusicTracks().getOrDefault(emptyList())
             if (tracks.isEmpty()) return@runCatching
 
@@ -55,7 +57,7 @@ class SlideshowMusicCoordinator @Inject constructor(
     suspend fun resumePlayback() {
         if (!playbackAllowed) return
         runCatching {
-            val config = getConfig()
+            val config = getConfig().withDayProfile(DayClock.minuteOfDay())
             val tracks = getMusicTracks().getOrDefault(emptyList())
             if (tracks.isEmpty()) return@runCatching
 
@@ -80,7 +82,7 @@ class SlideshowMusicCoordinator @Inject constructor(
 
     suspend fun refreshPlaylist(force: Boolean = false, playAfter: Boolean = false) {
         runCatching {
-            val config = getConfig()
+            val config = getConfig().withDayProfile(DayClock.minuteOfDay())
             val tracks = getMusicTracks().getOrDefault(emptyList())
             if (tracks.isEmpty()) return@runCatching
 

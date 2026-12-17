@@ -76,6 +76,9 @@ class DataStoreSettingsRepository @Inject constructor(
             prefs[Keys.MEMORIES_FIRST] = config.memoriesFirst
             prefs[Keys.PARENTAL_PIN] = config.parentalPin
             prefs[Keys.ONBOARDING_DONE] = config.onboardingCompleted
+            prefs[Keys.DAY_PROFILES_ENABLED] = config.dayProfilesEnabled
+            prefs[Keys.DAY_PROFILES] = DayProfiles.encode(config.dayProfiles)
+            prefs[Keys.PAIR_PORTRAITS] = config.pairPortraits
             prefs[Keys.PHOTO_FOLDERS] = config.photoFolderUris.joinToString("|")
             prefs[Keys.VIDEO_FOLDERS] = config.videoFolderUris.joinToString("|")
             prefs[Keys.MEDIA_FOLDERS] = config.allMediaFolderUris().joinToString("|")
@@ -184,6 +187,9 @@ class DataStoreSettingsRepository @Inject constructor(
         parentalPin = this[Keys.PARENTAL_PIN] ?: "",
         // Instalaciones previas (ya hay ajustes guardados) no ven el primer arranque.
         onboardingCompleted = this[Keys.ONBOARDING_DONE] ?: asMap().isNotEmpty(),
+        dayProfilesEnabled = this[Keys.DAY_PROFILES_ENABLED] ?: false,
+        dayProfiles = DayProfiles.decode(this[Keys.DAY_PROFILES]),
+        pairPortraits = this[Keys.PAIR_PORTRAITS] ?: true,
         photoFolderUris = resolvePhotoFolders(this),
         videoFolderUris = resolveVideoFolders(this),
         mediaContentFilter = enumOrDefault(this[Keys.MEDIA_CONTENT_FILTER], MediaContentFilter.ALL),

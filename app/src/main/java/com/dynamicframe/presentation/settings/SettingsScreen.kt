@@ -524,6 +524,11 @@ fun SettingsScreen(
                         note = "Al empezar, muestra antes las fotos tomadas estos días en años anteriores («Hace 5 años»).",
                         onCheckedChange = { viewModel.updateConfig(config.copy(memoriesFirst = it)) }
                     )
+                    DayProfilesSettings(
+                        config = config,
+                        onConfigChange = { viewModel.updateConfig(it) },
+                        onMediaChanged = onMediaChanged,
+                    )
                     SettingsSwitchItem(
                         title = "Reproducir en bucle",
                         icon = Icons.Default.Repeat,
@@ -666,6 +671,13 @@ fun SettingsScreen(
                         checked = config.showPhotoCaption,
                         note = "Muestra la fecha de la foto, el álbum y «Hace X años» en una esquina libre.",
                         onCheckedChange = { viewModel.updateConfig(config.copy(showPhotoCaption = it)) }
+                    )
+                    SettingsSwitchItem(
+                        title = "Fotos verticales en pareja",
+                        icon = Icons.Default.ViewColumn,
+                        checked = config.pairPortraits,
+                        note = "En pantallas horizontales, dos fotos verticales seguidas se muestran juntas en lugar de una sola con bandas a los lados.",
+                        onCheckedChange = { viewModel.updateConfig(config.copy(pairPortraits = it)) }
                     )
                     SettingsSwitchItem(
                         title = "Desplazamiento anti burn-in",

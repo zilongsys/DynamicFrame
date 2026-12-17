@@ -1,5 +1,6 @@
 package com.dynamicframe.presentation.slideshow
 
+import com.dynamicframe.domain.model.withMusicVolumeAt
 import android.content.IntentSender
 import android.os.Build
 import androidx.lifecycle.ViewModel
@@ -523,6 +524,9 @@ class SlideshowViewModel @Inject constructor(
 
     fun jumpToSlide(index: Int) = slideshowEngine.jumpTo(index)
 
+    /** Pantalla horizontal: permite mostrar dos fotos verticales juntas. */
+    fun setLandscapeViewport(landscape: Boolean) = slideshowEngine.setLandscapeViewport(landscape)
+
     fun reloadMedia() {
         viewModelScope.launch {
             backdropPrefetcher.clear()
@@ -537,7 +541,8 @@ class SlideshowViewModel @Inject constructor(
     fun setMusicVolume(volume: Float) {
         musicCoordinator.setVolume(volume)
         viewModelScope.launch {
-            updateSlideshowConfig { it.copy(musicVolume = volume) }
+            // Con perfiles por hora, el volumen se guarda en el perfil vigente.
+            updateSlideshowConfig { it.withMusicVolumeAt(minuteOfDay.value, volume) }
         }
     }
 

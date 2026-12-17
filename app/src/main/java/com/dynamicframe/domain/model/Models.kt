@@ -171,6 +171,11 @@ data class SlideshowConfig(
     val parentalPin: String = "",
     /** Primer arranque terminado (o instalación anterior a esta pantalla). */
     val onboardingCompleted: Boolean = false,
+    /** Perfiles por hora (mañana / tarde / noche): ver [DayProfiles]. */
+    val dayProfilesEnabled: Boolean = false,
+    val dayProfiles: List<DayProfile> = DayProfiles.DEFAULTS,
+    /** Encuadre inteligente: dos fotos verticales seguidas se muestran juntas en pantallas horizontales. */
+    val pairPortraits: Boolean = true,
 ) {
     /** Compatibilidad: primera fuente activa, o DEVICE_LIBRARY si no hay ninguna */
     val musicSourceType: MusicSourceType
@@ -263,6 +268,8 @@ data class SlideshowState(
     val allItems: List<MediaItem> = emptyList(),
     val playlistItems: List<MediaItem> = emptyList(),
     val isTransitioning: Boolean = false,
+    /** Foto vertical que acompaña a [currentItem] en pareja (siguiente en la lista); `null` = sola. */
+    val pairedItem: MediaItem? = null,
     /**
      * Contador que se incrementa en cada navegación. Permite reiniciar la
      * reproducción del MISMO vídeo (p. ej. bucle con un único vídeo) aunque la

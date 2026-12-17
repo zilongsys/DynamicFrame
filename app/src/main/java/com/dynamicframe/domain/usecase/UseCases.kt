@@ -16,8 +16,10 @@ class GetSlideshowItemsUseCase @Inject constructor(
     private val mediaRepository: MediaRepository,
     private val settingsRepository: SettingsRepository
 ) {
-    suspend operator fun invoke(): Result<List<MediaItem>> {
+    /** [contentFilterOverride]: filtro del perfil por hora vigente; `null` = el de Ajustes. */
+    suspend operator fun invoke(contentFilterOverride: MediaContentFilter? = null): Result<List<MediaItem>> {
         val config = settingsRepository.getConfig()
+        val contentFilter = contentFilterOverride ?: config.mediaContentFilter
 
         val rawItems = when {
             config.hasCustomMediaFolders() -> {
@@ -59,7 +61,7 @@ class GetSlideshowItemsUseCase @Inject constructor(
         }
 
         return rawItems.map { items ->
-            items.filter { config.mediaContentFilter.allows(it.type) }
+            items.filter { contentFilter.allows(it.type) }
                 .sortedByDescending { it.dateAdded }
         }
     }

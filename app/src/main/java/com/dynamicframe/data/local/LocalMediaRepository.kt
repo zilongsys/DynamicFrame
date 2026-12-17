@@ -198,6 +198,7 @@ class LocalMediaRepository @Inject constructor(
             MediaStore.Images.Media.DATE_TAKEN,
             MediaStore.Images.Media.WIDTH,
             MediaStore.Images.Media.HEIGHT,
+            MediaStore.Images.ImageColumns.ORIENTATION,
             MediaStore.Images.Media.BUCKET_ID,
             MediaStore.Images.Media.BUCKET_DISPLAY_NAME
         )
@@ -218,6 +219,7 @@ class LocalMediaRepository @Inject constructor(
             val takenCol = cursor.getColumnIndex(MediaStore.Images.Media.DATE_TAKEN)
             val widthCol = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.WIDTH)
             val heightCol = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.HEIGHT)
+            val orientationCol = cursor.getColumnIndex(MediaStore.Images.ImageColumns.ORIENTATION)
             val bucketIdCol = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.BUCKET_ID)
             val bucketNameCol = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.BUCKET_DISPLAY_NAME)
 
@@ -226,6 +228,10 @@ class LocalMediaRepository @Inject constructor(
                 val uri = ContentUris.withAppendedId(
                     MediaStore.Images.Media.EXTERNAL_CONTENT_URI, id
                 )
+                // Ancho/alto tal como se ve la foto: el índice guarda el tamaño sin girar.
+                val rotatedQuarter = orientationCol >= 0 && cursor.getInt(orientationCol).mod(180) == 90
+                val rawWidth = cursor.getInt(widthCol)
+                val rawHeight = cursor.getInt(heightCol)
                 items.add(
                     MediaItem(
                         id = "img_$id",
@@ -235,8 +241,8 @@ class LocalMediaRepository @Inject constructor(
                         name = cursor.getString(nameCol) ?: "",
                         dateAdded = cursor.getLong(dateCol),
                         dateTaken = if (takenCol >= 0) cursor.getLong(takenCol) else 0L,
-                        width = cursor.getInt(widthCol),
-                        height = cursor.getInt(heightCol),
+                        width = if (rotatedQuarter) rawHeight else rawWidth,
+                        height = if (rotatedQuarter) rawWidth else rawHeight,
                         albumId = cursor.getString(bucketIdCol) ?: "",
                         albumName = cursor.getString(bucketNameCol) ?: ""
                     )
