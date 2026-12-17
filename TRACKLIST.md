@@ -1,5 +1,9 @@
 # DynamicFrame — Tracklist de peticiones
 
+## 2026-12-17 — Mejoras del mockup (bloque 5): dividir Ajustes y Home
+- Estado: Completado
+- Descripción: SettingsScreen y HomeScreen divididas en archivos por sección y sin código muerto (v0.2.2).
+
 ## 2026-12-17 — Mejoras del mockup (bloque 4): perfiles por hora y encuadre inteligente
 - Estado: Completado
 - Descripción: Perfiles Mañana/Tarde/Noche (contenido, volumen, brillo) y fotos verticales en pareja (v0.2.1).
@@ -14,7 +18,7 @@
 
 ## 2026-12-15 — Mejoras del mockup (bloque 1): modo noche y deuda técnica
 - Estado: Parcial
-- Descripción: Modo noche + anti burn-in, domain/ puro, tests y limpieza de dependencias (v0.1.99). Pendiente: emparejar móvil, dividir SettingsScreen/HomeScreen.
+- Descripción: Modo noche + anti burn-in, domain/ puro, tests y limpieza de dependencias (v0.1.99). Pendiente: emparejar móvil (requiere aprobar librería).
 
 ## 2026-12-15 — Actualizar la app desde la propia app
 - Estado: Completado

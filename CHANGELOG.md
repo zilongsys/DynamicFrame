@@ -1,5 +1,14 @@
 # Changelog — DynamicFrame (MEMORIA)
 
+## v0.2.2
+
+### Actualizado
+- `SettingsScreen` dividida (de ~1.470 a ~330 líneas): componentes compartidos en `SettingsComponents.kt`, textos de opciones en `SettingsDisplayNames.kt` y cada sección en su propia función (`SettingsContentSections.kt`, `SettingsPlaybackSections.kt`). Mismo orden, controles y notas.
+- `HomeScreen` dividida: los paneles de Álbumes, Música y Ajustes pasan a `HomePanels.kt`.
+
+### Eliminado
+- Código sin uso de `HomeScreen` (~520 líneas): barra lateral y barra inferior antiguas, y el panel de slideshow con miniaturas y ajustes rápidos que ya no se mostraba en ninguna pantalla.
+
 ## v0.2.1
 
 ### Añadido
