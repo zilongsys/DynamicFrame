@@ -108,7 +108,7 @@ Marco digital funcional para **Android TV** (y variante móvil) con slideshow lo
 
 ### Tier D — Madurez de ingeniería
 
-- [ ] Tests unitarios: hechos playlist, modo noche, recuerdos, PIN, perfiles, parejas y versiones (46 tests). Faltan `SlideshowEngine` y DataStore
+- [ ] Tests unitarios: hechos motor del slideshow, playlist, modo noche, recuerdos, PIN, perfiles, parejas, emparejar móvil y versiones. Falta DataStore
 - [ ] Tests instrumentados: slideshow en TV emulator
 - [ ] i18n — strings.xml; hoy UI mayormente español hardcodeado
 - [ ] Play Store: privacy policy, crash reporting opt-in, screenshots

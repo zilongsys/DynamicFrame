@@ -1,5 +1,13 @@
 # Changelog — DynamicFrame (MEMORIA)
 
+## v0.2.5
+
+### Añadido
+- Tests de `SlideshowEngine` (6) con dobles de prueba: avance y vuelta, sin bucle, verticales en pareja (juntar, saltar y volver atrás), sin parejas en pantalla vertical o con la opción apagada, filtro del perfil por hora y borrado de la foto actual.
+
+### Actualizado
+- `SlideshowEngine` acepta por constructor interno los hilos donde corre (solo para tests); la app sigue usando el hilo principal y el de E/S como antes.
+
 ## v0.2.4
 
 ### Añadido

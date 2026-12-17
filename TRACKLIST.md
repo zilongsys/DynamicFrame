@@ -1,5 +1,9 @@
 # DynamicFrame — Tracklist de peticiones
 
+## 2026-12-17 — Bloque 8: tests del motor del slideshow
+- Estado: Completado
+- Descripción: 6 tests de SlideshowEngine (navegación, parejas, perfiles, borrado) sin librerías nuevas (v0.2.5).
+
 ## 2026-12-17 — Mejoras del mockup (bloque 7): recibir fotos desde el móvil
 - Estado: Completado
 - Descripción: Servidor NanoHTTPD con código de 6 cifras y página web para subir fotos/vídeos desde el móvil (v0.2.4).

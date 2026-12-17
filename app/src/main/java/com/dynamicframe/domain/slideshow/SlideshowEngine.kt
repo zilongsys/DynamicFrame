@@ -19,13 +19,23 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class SlideshowEngine @Inject constructor(
+class SlideshowEngine internal constructor(
     private val getSlideshowItems: GetSlideshowItemsUseCase,
     private val observeConfig: ObserveSlideshowConfigUseCase,
     private val dimensionsReader: MediaDimensionsReader,
-    private val debug: AppDebugLogger
+    private val debug: AppDebugLogger,
+    /** Hilo del estado del motor (principal en la app; uno propio en los tests). */
+    private val mainDispatcher: CoroutineDispatcher,
+    private val ioDispatcher: CoroutineDispatcher,
 ) {
-    private val scope = CoroutineScope(Dispatchers.Main + SupervisorJob())
+    @Inject constructor(
+        getSlideshowItems: GetSlideshowItemsUseCase,
+        observeConfig: ObserveSlideshowConfigUseCase,
+        dimensionsReader: MediaDimensionsReader,
+        debug: AppDebugLogger,
+    ) : this(getSlideshowItems, observeConfig, dimensionsReader, debug, Dispatchers.Main, Dispatchers.IO)
+
+    private val scope = CoroutineScope(mainDispatcher + SupervisorJob())
     private val loadMutex = Mutex()
 
     private val _state = MutableStateFlow(SlideshowState())
@@ -107,10 +117,10 @@ class SlideshowEngine @Inject constructor(
     suspend fun loadMedia() = loadMutex.withLock {
         debug.d("Slideshow", "loadMedia() iniciado")
         val previous = _state.value
-        val result = withContext(Dispatchers.IO) { getSlideshowItems(
+        val result = withContext(ioDispatcher) { getSlideshowItems(
                 _config.value.takeIf { it.dayProfilesEnabled }?.mediaContentFilter
             ) }
-        withContext(Dispatchers.Main.immediate) {
+        withContext(mainDispatcher) {
             result.onSuccess { items ->
                 mediaItems = items
                 shuffledItems = buildPlaylist(items, _config.value, System.currentTimeMillis())
