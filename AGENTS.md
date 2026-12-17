@@ -23,6 +23,7 @@
 | Vídeo / audio | Media3 / ExoPlayer |
 | Persistencia | DataStore (config). Room planificado cuando haya entidades locales (se añadirá la dependencia en ese momento) |
 | Imágenes | Coil |
+| Red local | NanoHTTPD 2.3.1, solo para «Recibir fotos desde el móvil» (servidor abierto mientras se ve el código) |
 | Flavors | `tv` y `mobile` |
 | Fuentes de medios | Local (MediaStore) implementado. Google Photos, OneDrive, SMB/DLNA y Spotify: **placeholders** — no eliminar sin pedido explícito |
 

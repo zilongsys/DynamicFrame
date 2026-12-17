@@ -180,6 +180,9 @@ dependencies {
 
     implementation("androidx.datastore:datastore-preferences:1.1.1")
 
+    // Recibir fotos del móvil por la red de casa (servidor HTTP mínimo, sin dependencias)
+    implementation("org.nanohttpd:nanohttpd:2.3.1")
+
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
 
     implementation("androidx.documentfile:documentfile:1.0.1")

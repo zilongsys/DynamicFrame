@@ -2,6 +2,7 @@ package com.dynamicframe.di
 
 import com.dynamicframe.data.local.AndroidDeviceCapabilities
 import com.dynamicframe.data.local.BitmapDimensionsReader
+import com.dynamicframe.data.pairing.NanoPhotoReceiver
 import com.dynamicframe.data.local.ExifCaptureDateReader
 import com.dynamicframe.data.local.AndroidMediaPaletteRepository
 import com.dynamicframe.data.local.CoilImageCacheRepository
@@ -14,6 +15,7 @@ import com.dynamicframe.domain.repository.DeleteConsentAccessor
 import com.dynamicframe.domain.repository.DeviceCapabilities
 import com.dynamicframe.domain.repository.MediaCaptureDateReader
 import com.dynamicframe.domain.repository.MediaDimensionsReader
+import com.dynamicframe.domain.repository.PhotoReceiver
 import com.dynamicframe.data.local.MediaMetadataVideoThumbnailRepository
 import com.dynamicframe.data.local.OpenMeteoWeatherRepository
 import com.dynamicframe.domain.repository.StorageBrowserRepository
@@ -83,4 +85,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindMediaDimensionsReader(impl: BitmapDimensionsReader): MediaDimensionsReader
+
+    @Binds
+    @Singleton
+    abstract fun bindPhotoReceiver(impl: NanoPhotoReceiver): PhotoReceiver
 }

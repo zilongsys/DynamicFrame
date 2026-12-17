@@ -1,5 +1,14 @@
 # Changelog — DynamicFrame (MEMORIA)
 
+## v0.2.4
+
+### Añadido
+- **Recibir fotos desde el móvil** (Ajustes › Fotos): el marco abre una dirección en la red de casa (p. ej. `http://192.168.1.20:8765`) y muestra un código de 6 cifras. En el navegador del móvil se escribe el código, se eligen fotos o vídeos y se envían con barra de progreso. No hace falta instalar nada en el móvil.
+- Lo recibido va a la galería del dispositivo (`Pictures/DynamicFrame`, `Movies/DynamicFrame`) si el marco usa la galería y Android es 10 o superior; si usa carpetas (o Android 9 o anterior), a la carpeta «Desde el móvil», que se añade sola al recibir la primera foto. El marco recarga la lista al terminar cada tanda.
+- Seguridad: el servidor solo existe mientras la ventana está abierta; cada envío exige el código; tras 5 códigos erróneos se bloquea 1 minuto (más cada vez); solo fotos y vídeos por extensión, máx. 300 MB por archivo y nombres saneados.
+- `PhonePairing` (código, tipos, nombres seguros, destino) en `domain/pairing/` con tests.
+- Dependencia nueva: `org.nanohttpd:nanohttpd:2.3.1` (aprobada).
+
 ## v0.2.3
 
 ### Actualizado

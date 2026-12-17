@@ -77,7 +77,7 @@ Marco digital funcional para **Android TV** (y variante móvil) con slideshow lo
 
 ### Tier A — Imprescindible para producto vendible / regalable
 
-- [ ] **Canal de contenido familiar** — pairing móvil→TV (QR + LAN/WebSocket/Firebase), o sync Google Photos/Drive
+- [x] **Canal de contenido familiar** — recibir fotos desde el móvil por la red de casa con código (v0.2.4). Falta: QR y sync con nube
 - [x] **Modo marco 24/7** — modo noche con horario y reloj que cambia de sitio, anti burn-in de toda la imagen (v0.1.99)
 - [ ] **Arranque «olvídate de mí»** — opción «al abrir → fullscreen»; implementar o quitar `screenSaverMode`
 - [ ] **Modo regalo / kiosk** — una carpeta, una playlist, sin menús complejos

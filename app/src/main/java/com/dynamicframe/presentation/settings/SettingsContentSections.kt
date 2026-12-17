@@ -1,5 +1,6 @@
 package com.dynamicframe.presentation.settings
 
+import com.dynamicframe.presentation.pairing.ReceiveFromPhoneSettingsItem
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -77,6 +78,7 @@ internal fun PhotosSettingsSection(
             icon = Icons.Default.Photo,
             onClick = { onAddFolder() }
         )
+        ReceiveFromPhoneSettingsItem()
         config.photoFolderUris.forEach { uri ->
             FolderChip(
                 label = viewModel.folderLabel(uri), uri = uri,

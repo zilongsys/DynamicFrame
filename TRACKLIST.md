@@ -1,5 +1,9 @@
 # DynamicFrame — Tracklist de peticiones
 
+## 2026-12-17 — Mejoras del mockup (bloque 7): recibir fotos desde el móvil
+- Estado: Completado
+- Descripción: Servidor NanoHTTPD con código de 6 cifras y página web para subir fotos/vídeos desde el móvil (v0.2.4).
+
 ## 2026-12-17 — Mejoras del mockup (bloque 6): release segura y hoja de ruta
 - Estado: Completado
 - Descripción: Reglas R8 explícitas, release TV compilada en CI y roadmap actualizado (v0.2.3).
@@ -21,8 +25,8 @@
 - Descripción: Pie de foto con fecha/álbum/«Hace X años» y recuerdos de la semana primero (v0.1.100).
 
 ## 2026-12-15 — Mejoras del mockup (bloque 1): modo noche y deuda técnica
-- Estado: Parcial
-- Descripción: Modo noche + anti burn-in, domain/ puro, tests y limpieza de dependencias (v0.1.99). Pendiente: emparejar móvil (requiere aprobar librería).
+- Estado: Completado
+- Descripción: Modo noche + anti burn-in, domain/ puro, tests y limpieza de dependencias (v0.1.99). Resto del mockup entregado en los bloques 2–7 (v0.1.100–v0.2.4).
 
 ## 2026-12-15 — Actualizar la app desde la propia app
 - Estado: Completado
